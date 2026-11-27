@@ -10,6 +10,9 @@ EditorBuildSettings:
     guid: 5326db3b6c816234693bb1afc1099a9e
   - enabled: 1
     path: Assets/Project/Scenes/MainScene.unity
+    guid: f9f28e18f492ae54891cc1061558c5c6
+  - enabled: 1
+    path: Assets/Project/Scenes/GarageScene.unity
     guid: e0a6c70ad2efd654e98e60282d78e223
   - enabled: 1
     path: Assets/Project/Scenes/LevelSelect.unity

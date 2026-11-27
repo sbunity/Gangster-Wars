@@ -152,7 +152,7 @@ MonoBehaviour:
   _settings:
     _minDuration: 3
     _overtimeTail: 1
-    _firstScene: 0
+    _firstScene: 3
   _attSettings:
     _isATTEnabled: 1
   _umpSettings:

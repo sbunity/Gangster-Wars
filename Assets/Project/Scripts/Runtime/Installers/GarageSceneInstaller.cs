@@ -9,7 +9,7 @@ using Zenject;
 
 namespace SBabchuk.Runtime.Installers
 {
-    public sealed class MainSceneInstaller : MonoInstaller
+    public sealed class GarageSceneInstaller : MonoInstaller
     {
         [SerializeField] private TutorialOverlayView _tutorialView;
         [SerializeField] private StoreTabsView _storeTabs;
@@ -24,7 +24,6 @@ namespace SBabchuk.Runtime.Installers
             TutorialInstaller.Install(Container, _tutorialView, new[]
             {
                 typeof(UpgradeWeaponTutorialStep),
-                typeof(PlayTutorialStep),
                 typeof(StoreTourTutorialStep),
             });
         }

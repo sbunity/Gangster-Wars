@@ -156,9 +156,10 @@ namespace SBabchuk.Runtime
 
     public enum Scene
     {
-        MainScene = 0,
+        GarageScene = 0,
         LevelSelect = 1,
         GameScene = 2,
+        MainScene = 3,
     }
 
     public enum Panels
