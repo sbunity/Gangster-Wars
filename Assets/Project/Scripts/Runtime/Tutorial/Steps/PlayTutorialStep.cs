@@ -17,8 +17,8 @@ namespace SBabchuk.Runtime.Tutorial.Steps
         }
 
         public override TutorialStepId Id => TutorialStepId.Play;
-        protected override TutorialTargetKey Target => TutorialTargetId.PlayButton;
+        protected override TutorialTargetKey Target => TutorialTargetId.BackToMenuButton;
         protected override string Caption => Config.PlayCaption;
-        protected override Scene Destination => Scene.LevelSelect;
+        protected override Scene Destination => Scene.MainScene;
     }
 }

@@ -1557,8 +1557,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 552395752, guid: 1daa06e39db9e02489721896eafdf42c,
-    type: 3}
+  m_Sprite: {fileID: 552395752, guid: 1daa06e39db9e02489721896eafdf42c, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -5740,8 +5739,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 1212256750, guid: 1daa06e39db9e02489721896eafdf42c,
-    type: 3}
+  m_Sprite: {fileID: 1212256750, guid: 1daa06e39db9e02489721896eafdf42c, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -17427,8 +17425,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 1612561313, guid: 1daa06e39db9e02489721896eafdf42c,
-    type: 3}
+  m_Sprite: {fileID: 1612561313, guid: 1daa06e39db9e02489721896eafdf42c, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -18164,7 +18161,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: Home
+  m_Text: Back to Menu
 --- !u!222 &1699172483
 CanvasRenderer:
   m_ObjectHideFlags: 0

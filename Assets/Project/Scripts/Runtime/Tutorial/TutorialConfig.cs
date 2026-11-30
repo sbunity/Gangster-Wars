@@ -36,11 +36,18 @@ namespace SBabchuk.Runtime.Tutorial
 
         [Header("Win")]
         [SerializeField] private string _starsCaption = "More barricade health, more stars";
+        [SerializeField, Min(0f)] private float _starsHintDuration = 2.5f;
+        [SerializeField] private string _winBackToMenuCaption = "Head back to gear up for the next fight";
+
+        [Header("Hub")]
+        [SerializeField] private string _garageUpgradesCaption = "Upgrade your guns, barricades and gangsters in the garage";
+        [SerializeField] private string _cityCaption = "Tap the city to keep taking it over and pick a level";
+        [SerializeField] private string _garageStoreCaption = "New gear is waiting in the garage";
 
         [Header("Menu")]
         [SerializeField] private WeaponsName _upgradeWeapon = WeaponsName.Weapon_1;
         [SerializeField] private string _upgradeCaption = "Upgrade your weapon";
-        [SerializeField] private string _playCaption = "Play the next level";
+        [SerializeField] private string _playCaption = "Head back to pick the next level";
         [SerializeField] private string _selectLevelCaption = "Tap to play";
 
         [Header("Grenade")]
@@ -95,6 +102,12 @@ namespace SBabchuk.Runtime.Tutorial
         public string NextWaveCaption => _nextWaveCaption;
 
         public string StarsCaption => _starsCaption;
+        public float StarsHintDuration => _starsHintDuration;
+        public string WinBackToMenuCaption => _winBackToMenuCaption;
+
+        public string GarageUpgradesCaption => _garageUpgradesCaption;
+        public string CityCaption => _cityCaption;
+        public string GarageStoreCaption => _garageStoreCaption;
 
         public WeaponsName UpgradeWeapon => _upgradeWeapon;
         public string UpgradeCaption => _upgradeCaption;

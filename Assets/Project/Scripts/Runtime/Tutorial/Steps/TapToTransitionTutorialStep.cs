@@ -1,3 +1,4 @@
+using System;
 using System.Threading;
 using Cysharp.Threading.Tasks;
 using SBabchuk.Runtime.Architecture;
@@ -9,8 +10,6 @@ namespace SBabchuk.Runtime.Tutorial.Steps
 {
     public abstract class TapToTransitionTutorialStep : ITutorialStep
     {
-        private readonly SignalBus _signalBus;
-        private readonly ITutorialProgressService _tutorialProgress;
         private readonly ITutorialTargetRegistry _targets;
         private readonly ITutorialView _view;
 
@@ -21,8 +20,8 @@ namespace SBabchuk.Runtime.Tutorial.Steps
             ITutorialView view,
             IAssetProvider assetProvider)
         {
-            _signalBus = signalBus;
-            _tutorialProgress = tutorialProgress;
+            SignalBus = signalBus;
+            TutorialProgress = tutorialProgress;
             _targets = targets;
             _view = view;
             Config = assetProvider.TutorialConfig;
@@ -31,27 +30,50 @@ namespace SBabchuk.Runtime.Tutorial.Steps
         public abstract TutorialStepId Id { get; }
         public TutorialStepScope Scope => TutorialStepScope.Scene;
 
+        protected SignalBus SignalBus { get; }
+        protected ITutorialProgressService TutorialProgress { get; }
         protected TutorialConfig Config { get; }
         protected abstract TutorialTargetKey Target { get; }
         protected abstract string Caption { get; }
         protected abstract Scene Destination { get; }
+        protected virtual float HintDelay => 0f;
+        protected virtual bool IsActive => IsLeadingToGrenadeLevel;
 
-        private bool IsLeadingToGrenadeLevel
-            => _tutorialProgress.IsTutorialLevelCompleted && !_tutorialProgress.IsLevelCompleted(Config.GrenadeLevelId);
+        protected bool IsLeadingToGrenadeLevel
+            => TutorialProgress.IsTutorialLevelCompleted && !TutorialProgress.IsLevelCompleted(Config.GrenadeLevelId);
 
-        public UniTask WaitForTriggerAsync(CancellationToken cancellationToken)
-            => IsLeadingToGrenadeLevel ? UniTask.CompletedTask : UniTask.Never(cancellationToken);
+        public virtual UniTask WaitForTriggerAsync(CancellationToken cancellationToken)
+            => IsActive ? UniTask.CompletedTask : UniTask.Never(cancellationToken);
 
         public async UniTask<bool> RunAsync(CancellationToken cancellationToken)
         {
-            var target = await _targets.WaitForAsync(Target, cancellationToken);
-            var hint = new TutorialHint(target, Caption, TutorialGesture.Tap, TutorialInputMode.TargetOnly, true);
-            await _view.ShowUntilAsync(hint, _signalBus.WaitAsync<SceneTransitionStartedSignal>(cancellationToken, signal => signal.Is(Destination)));
+            using var hintLifetime = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+            try
+            {
+                var transition = SignalBus.WaitAsync<SceneTransitionStartedSignal>(cancellationToken, signal => signal.Is(Destination));
+                ShowHintAsync(hintLifetime.Token).Forget();
+                await transition;
+            }
+            finally
+            {
+                hintLifetime.Cancel();
+                _view.Hide();
+            }
+
             return true;
         }
 
         public void Dispose()
         {
+        }
+
+        private async UniTaskVoid ShowHintAsync(CancellationToken cancellationToken)
+        {
+            if (HintDelay > 0f)
+                await UniTask.Delay(TimeSpan.FromSeconds(HintDelay), true, cancellationToken: cancellationToken);
+
+            var target = await _targets.WaitForAsync(Target, cancellationToken);
+            _view.Show(new TutorialHint(target, Caption, TutorialGesture.Tap, TutorialInputMode.TargetOnly, true));
         }
     }
 }

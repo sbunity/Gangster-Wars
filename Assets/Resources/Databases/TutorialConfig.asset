@@ -28,9 +28,14 @@ MonoBehaviour:
   _newEnemyCaption: New enemy! Tap to see
   _nextWaveCaption: Call the wave early for coins
   _starsCaption: More barricade health, more stars
+  _starsHintDuration: 2.5
+  _winBackToMenuCaption: Head back to gear up for the next fight
+  _garageUpgradesCaption: Upgrade your guns, barricades and gangsters in the garage
+  _cityCaption: Tap the city to keep taking it over and pick a level
+  _garageStoreCaption: New gear is waiting in the garage
   _upgradeWeapon: 0
   _upgradeCaption: Upgrade your weapon
-  _playCaption: Play the next level
+  _playCaption: Head back to pick the next level
   _selectLevelCaption: Tap to play
   _grenadeLevelId: 1
   _giftGrenade: 0

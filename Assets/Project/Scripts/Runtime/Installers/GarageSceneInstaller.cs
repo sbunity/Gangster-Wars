@@ -24,6 +24,7 @@ namespace SBabchuk.Runtime.Installers
             TutorialInstaller.Install(Container, _tutorialView, new[]
             {
                 typeof(UpgradeWeaponTutorialStep),
+                typeof(PlayTutorialStep),
                 typeof(StoreTourTutorialStep),
             });
         }

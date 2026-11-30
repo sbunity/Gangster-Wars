@@ -94,6 +94,7 @@ namespace SBabchuk.Runtime.Installers
                 typeof(NewEnemyTutorialStep),
                 typeof(NextWaveTutorialStep),
                 typeof(StarsTutorialStep),
+                typeof(WinBackToMenuTutorialStep),
                 typeof(GrenadeTutorialStep),
                 typeof(BonusTutorialStep),
                 typeof(SwitchWeaponTutorialStep),

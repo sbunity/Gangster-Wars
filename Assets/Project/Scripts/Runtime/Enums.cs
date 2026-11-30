@@ -199,6 +199,10 @@ namespace SBabchuk.Runtime
         Bonus = 10,
         SwitchWeapon = 11,
         StoreTour = 12,
+        WinBackToMenu = 13,
+        GarageUpgrades = 14,
+        City = 15,
+        GarageStore = 16,
     }
 
     public enum TutorialStepScope
@@ -218,11 +222,13 @@ namespace SBabchuk.Runtime
         WeaponSlot = 5,
         GrenadeSlot = 6,
         WeaponUpgradeButton = 7,
-        PlayButton = 8,
+        BackToMenuButton = 8,
         LevelButton = 9,
         Store = 10,
         Showroom = 11,
         StoreTabButton = 12,
+        Garage = 13,
+        City = 14,
     }
 
     public enum TutorialGesture
