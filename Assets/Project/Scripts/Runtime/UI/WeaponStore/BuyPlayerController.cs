@@ -31,6 +31,7 @@ namespace SBabchuk.Runtime.UI.WeaponStore
         private Collider2D _coll;
         private IPlayerProgressService _progressService;
         private SignalSubscriptions _signals;
+        private WorldTapDetector _tap;
 
         [Inject]
         public void Construct(IPlayerProgressService progressService, SignalBus signalBus)
@@ -41,15 +42,20 @@ namespace SBabchuk.Runtime.UI.WeaponStore
                 .Add<UIPanelReplaceSignal>(Replace);
         }
 
+        private void Awake()
+        {
+            _tap = new WorldTapDetector(gameObject, OnTapped);
+        }
+
         void OnEnable()
         {
-            EasyTouch.On_TouchUp += OnTouchUp;
+            _tap.Enable();
             _signals?.Enable();
         }
 
         void OnDisable()
         {
-            EasyTouch.On_TouchUp -= OnTouchUp;
+            _tap.Disable();
             _signals?.Disable();
         }
 
@@ -76,14 +82,11 @@ namespace SBabchuk.Runtime.UI.WeaponStore
             _lockElement.SetActive(!_value);
         }
 
-        private void OnTouchUp(Gesture gesture)
+        private void OnTapped()
         {
-            if (gesture.pickedObject == gameObject)
-            {
-                if (_coll)
-                    _coll.enabled = false;
-                _panel.Show(_panel);
-            }
+            if (_coll)
+                _coll.enabled = false;
+            _panel.Show(_panel);
         }
 
         private void Replace(UIPanelReplaceSignal signal)

@@ -7,16 +7,15 @@ namespace SBabchuk.Runtime.UI.CarSkins
     {
         [SerializeField] private CarSkinPopupView _popup;
 
+        private WorldTapDetector _tap;
+
+        private void Awake()
+            => _tap = new WorldTapDetector(gameObject, () => _popup.Open());
+
         private void OnEnable()
-            => EasyTouch.On_TouchUp += OnTouchUp;
+            => _tap.Enable();
 
         private void OnDisable()
-            => EasyTouch.On_TouchUp -= OnTouchUp;
-
-        private void OnTouchUp(Gesture gesture)
-        {
-            if (gesture.pickedObject == gameObject)
-                _popup.Open();
-        }
+            => _tap.Disable();
     }
 }

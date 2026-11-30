@@ -11,6 +11,7 @@ namespace SBabchuk.Runtime.UI
         [SerializeField] private Scene _target;
 
         private ISceneTransitionService _sceneTransitionService;
+        private WorldTapDetector _tap;
         private bool _isTransitioning;
 
         [Inject]
@@ -19,15 +20,18 @@ namespace SBabchuk.Runtime.UI
             _sceneTransitionService = sceneTransitionService;
         }
 
+        private void Awake()
+            => _tap = new WorldTapDetector(gameObject, OnTapped);
+
         private void OnEnable()
-            => EasyTouch.On_TouchUp += OnTouchUp;
+            => _tap.Enable();
 
         private void OnDisable()
-            => EasyTouch.On_TouchUp -= OnTouchUp;
+            => _tap.Disable();
 
-        private void OnTouchUp(Gesture gesture)
+        private void OnTapped()
         {
-            if (_isTransitioning || _sceneTransitionService == null || gesture.pickedObject != gameObject)
+            if (_isTransitioning || _sceneTransitionService == null)
                 return;
 
             _isTransitioning = true;
