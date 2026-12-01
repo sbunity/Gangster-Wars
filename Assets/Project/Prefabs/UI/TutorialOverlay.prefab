@@ -169,16 +169,17 @@ MonoBehaviour:
   _spotlight: {fileID: 4171297563922766705}
   _raycastFilter: {fileID: 6899711616025572352}
   _pointer: {fileID: 7909279859740795948}
+  _pulse: {fileID: 5685963023510705393}
   _caption: {fileID: 5734761812001205693}
   _captionText: {fileID: 53611529398216840}
+  _tapToContinuePrompt: Tap to continue
+  _tapToContinueScale: 0.7
   _dimColor: {r: 0, g: 0, b: 0, a: 0.65}
   _frameColor: {r: 1, g: 0.76, b: 0.1, a: 1}
   _frameWidth: 6
   _holePadding: 18
-  _holePulse: 10
   _holeCornerRadius: 28
   _holeSoftness: 24
-  _pulseDuration: 0.6
   _captionSpacing: 36
   _screenMargin: 32
   _fadeDuration: 0.2
@@ -282,6 +283,7 @@ GameObject:
   - component: {fileID: 3803480130355284241}
   - component: {fileID: 4171297563922766705}
   - component: {fileID: 6899711616025572352}
+  - component: {fileID: 5685963023510705393}
   m_Layer: 0
   m_Name: Spotlight
   m_TagString: Untagged
@@ -355,6 +357,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 434cd732ba1aa21418d520a16d06a908, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SBabchuk.Runtime.UI.Tutorial.TutorialHoleRaycastFilter
+--- !u!114 &5685963023510705393
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3249004389571150693}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7d73e6dd0280ae441bb8ebb8a526d9fa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SBabchuk.Runtime.UI.Tutorial.TutorialHolePulse
+  _peakScale: 1.05
+  _minGrowth: 12
+  _halfCycle: 0.6
+  _ease: 4
 --- !u!1 &4034803736912486146
 GameObject:
   m_ObjectHideFlags: 0

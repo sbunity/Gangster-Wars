@@ -30,6 +30,7 @@ namespace SBabchuk.Runtime.UI.Tutorial
         [SerializeField] private RawImage _spotlight;
         [SerializeField] private TutorialHoleRaycastFilter _raycastFilter;
         [SerializeField] private TutorialPointerView _pointer;
+        [SerializeField] private TutorialHolePulse _pulse;
         [SerializeField] private RectTransform _caption;
         [SerializeField] private TMP_Text _captionText;
         [SerializeField] private string _tapToContinuePrompt = "Tap to continue";
@@ -40,10 +41,8 @@ namespace SBabchuk.Runtime.UI.Tutorial
         [SerializeField] private Color _frameColor = new(1f, 0.76f, 0.1f, 1f);
         [SerializeField, Min(0f)] private float _frameWidth = 6f;
         [SerializeField, Min(0f)] private float _holePadding = 18f;
-        [SerializeField, Min(0f)] private float _holePulse = 10f;
         [SerializeField, Min(0f)] private float _holeCornerRadius = 28f;
         [SerializeField, Min(0f)] private float _holeSoftness = 24f;
-        [SerializeField, Min(0.1f)] private float _pulseDuration = 0.6f;
 
         [Header("Layout")]
         [SerializeField, Min(0f)] private float _captionSpacing = 36f;
@@ -56,8 +55,6 @@ namespace SBabchuk.Runtime.UI.Tutorial
         private Camera _uiCamera;
         private TutorialHint _hint;
         private Tween _fadeTween;
-        private Tween _pulseTween;
-        private float _pulse;
         private UniTaskCompletionSource _tap;
 
         private void Awake()
@@ -72,7 +69,6 @@ namespace SBabchuk.Runtime.UI.Tutorial
         private void OnDestroy()
         {
             _fadeTween?.Kill();
-            _pulseTween?.Kill();
             _tap?.TrySetCanceled();
 
             if (_spotlightMaterial != null)
@@ -115,7 +111,7 @@ namespace SBabchuk.Runtime.UI.Tutorial
             }
 
             _pointer.Play(hint.Gesture);
-            StartPulse();
+            _pulse.Play();
             UpdateLayout();
             Fade(1f, null);
         }
@@ -141,7 +137,7 @@ namespace SBabchuk.Runtime.UI.Tutorial
             _hint = null;
             _spotlight.raycastTarget = false;
             _raycastFilter.ClearHole();
-            _pulseTween?.Kill();
+            _pulse.Stop();
             Fade(0f, () =>
             {
                 _pointer.Stop();
@@ -153,7 +149,7 @@ namespace SBabchuk.Runtime.UI.Tutorial
         {
             _hint = null;
             _fadeTween?.Kill();
-            _pulseTween?.Kill();
+            _pulse.Stop();
             _spotlight.raycastTarget = false;
             _raycastFilter.ClearHole();
             _pointer.Stop();
@@ -173,9 +169,8 @@ namespace SBabchuk.Runtime.UI.Tutorial
                 return;
             }
 
-            var padding = _holePadding + _holePulse * _pulse;
-            var hole = Expand(target, padding);
-            SetHole(HoleCenterId, HoleHalfSizeId, hole);
+            var hole = Expand(target, _holePadding);
+            SetHole(HoleCenterId, HoleHalfSizeId, _pulse.Apply(hole));
             _spotlightMaterial.SetFloat(HoleEnabledId, 1f);
             if (_hint.InputMode == TutorialInputMode.TargetOnly)
                 _raycastFilter.SetHole(_space, hole);
@@ -184,18 +179,17 @@ namespace SBabchuk.Runtime.UI.Tutorial
             _pointer.transform.position = _space.TransformPoint(target.center);
 
             var hasDestination = TryGetLocalRect(_hint.Destination, out var destination);
+            var destinationHole = Expand(destination, _holePadding);
             if (hasDestination)
-                SetHole(Hole2CenterId, Hole2HalfSizeId, Expand(destination, padding));
+                SetHole(Hole2CenterId, Hole2HalfSizeId, _pulse.Apply(destinationHole));
             _spotlightMaterial.SetFloat(Hole2EnabledId, hasDestination ? 1f : 0f);
             _pointer.SetDragTarget(hasDestination ? destination.center - target.center : null);
 
             if (!_caption.gameObject.activeSelf)
                 return;
 
-            var maxPadding = _holePadding + _holePulse;
-            var destinationHole = hasDestination ? Expand(destination, maxPadding) : (Rect?)null;
             var alignment = TryGetLocalRect(_hint.CaptionAnchor, out var captionAnchor) ? captionAnchor.center : target.center;
-            PlaceCaption(Expand(target, maxPadding), destinationHole, target.center, alignment);
+            PlaceCaption(_pulse.ApplyPeak(hole), hasDestination ? _pulse.ApplyPeak(destinationHole) : (Rect?)null, target.center, alignment);
         }
 
         private void SetHole(int centerId, int halfSizeId, Rect hole)
@@ -264,16 +258,6 @@ namespace SBabchuk.Runtime.UI.Tutorial
 
             var prompt = $"<size={Mathf.RoundToInt(_tapToContinueScale * 100f)}%>{_tapToContinuePrompt}</size>";
             return string.IsNullOrEmpty(hint.Caption) ? prompt : $"{hint.Caption}\n{prompt}";
-        }
-
-        private void StartPulse()
-        {
-            _pulseTween?.Kill();
-            _pulse = 0f;
-            _pulseTween = DOTween.To(() => _pulse, value => _pulse = value, 1f, _pulseDuration)
-                .SetEase(Ease.InOutSine)
-                .SetLoops(-1, LoopType.Yoyo)
-                .SetUpdate(true);
         }
 
         private void Fade(float alpha, TweenCallback onComplete)
