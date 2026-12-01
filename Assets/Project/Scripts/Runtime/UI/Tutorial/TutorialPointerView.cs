@@ -19,7 +19,6 @@ namespace SBabchuk.Runtime.UI.Tutorial
         private Sequence _sequence;
         private Tween _rippleTween;
         private TutorialGesture _gesture = TutorialGesture.None;
-        private float _verticalSign = 1f;
         private Vector2? _dragTarget;
 
         public bool HasFootprint => _gesture != TutorialGesture.None && isActiveAndEnabled;
@@ -28,7 +27,7 @@ namespace SBabchuk.Runtime.UI.Tutorial
         {
             get
             {
-                var footprint = Union(HandRectAt(Offset(_restOffset)), HandRectAt(Vector2.zero));
+                var footprint = Union(HandRectAt(_restOffset), HandRectAt(Vector2.zero));
                 return _gesture == TutorialGesture.HoldAndDrag
                     ? Union(footprint, HandRectAt(DragOffset))
                     : footprint;
@@ -39,11 +38,10 @@ namespace SBabchuk.Runtime.UI.Tutorial
 
         private void OnDisable() => StopAnimation();
 
-        public void Play(TutorialGesture gesture, bool pointDown)
+        public void Play(TutorialGesture gesture)
         {
             StopAnimation();
             _gesture = gesture;
-            _verticalSign = pointDown ? -1f : 1f;
 
             var isVisible = gesture != TutorialGesture.None;
             gameObject.SetActive(isVisible);
@@ -82,11 +80,11 @@ namespace SBabchuk.Runtime.UI.Tutorial
             => DOTween.Sequence()
                 .AppendCallback(() => ResetPose(_restOffset))
                 .Append(_hand.DOAnchorPos(Vector2.zero, _moveDuration).SetEase(Ease.OutQuad))
-                .Append(_hand.DOScale(Scale(_pressScale), 0.12f))
+                .Append(_hand.DOScale(_pressScale, 0.12f))
                 .AppendCallback(PlayRipple)
                 .AppendInterval(0.12f)
-                .Append(_hand.DOScale(Scale(1f), 0.12f))
-                .Append(_hand.DOAnchorPos(Offset(_restOffset), _moveDuration).SetEase(Ease.InOutQuad))
+                .Append(_hand.DOScale(1f, 0.12f))
+                .Append(_hand.DOAnchorPos(_restOffset, _moveDuration).SetEase(Ease.InOutQuad))
                 .AppendInterval(0.35f);
 
         private Sequence BuildHoldAndDrag()
@@ -98,19 +96,19 @@ namespace SBabchuk.Runtime.UI.Tutorial
                 })
                 .Append(_handGroup.DOFade(1f, 0.15f))
                 .Join(_hand.DOAnchorPos(Vector2.zero, _moveDuration).SetEase(Ease.OutQuad))
-                .Append(_hand.DOScale(Scale(_pressScale), 0.12f))
+                .Append(_hand.DOScale(_pressScale, 0.12f))
                 .AppendCallback(PlayRipple)
                 .AppendInterval(0.2f)
                 .Append(DOVirtual.Float(0f, 1f, _dragDuration, progress => _hand.anchoredPosition = DragOffset * progress).SetEase(Ease.InOutSine))
-                .Append(_hand.DOScale(Scale(1f), 0.12f))
+                .Append(_hand.DOScale(1f, 0.12f))
                 .Append(_handGroup.DOFade(0f, 0.2f))
                 .AppendInterval(0.25f);
 
         private Sequence BuildPoint()
             => DOTween.Sequence()
                 .AppendCallback(() => ResetPose(_restOffset))
-                .Append(_hand.DOAnchorPos(Offset(_restOffset * 0.45f), 0.45f).SetEase(Ease.InOutSine))
-                .Append(_hand.DOAnchorPos(Offset(_restOffset), 0.45f).SetEase(Ease.InOutSine));
+                .Append(_hand.DOAnchorPos(_restOffset * 0.45f, 0.45f).SetEase(Ease.InOutSine))
+                .Append(_hand.DOAnchorPos(_restOffset, 0.45f).SetEase(Ease.InOutSine));
 
         private void PlayRipple()
         {
@@ -130,8 +128,8 @@ namespace SBabchuk.Runtime.UI.Tutorial
         {
             if (_hand != null)
             {
-                _hand.anchoredPosition = Offset(offset);
-                _hand.localScale = Scale(1f);
+                _hand.anchoredPosition = offset;
+                _hand.localScale = Vector3.one;
             }
 
             SetHandAlpha(1f);
@@ -146,18 +144,10 @@ namespace SBabchuk.Runtime.UI.Tutorial
                 _handGroup.alpha = alpha;
         }
 
-        private Vector2 Offset(Vector2 offset)
-            => new(offset.x, offset.y * _verticalSign);
-
-        private Vector3 Scale(float scale)
-            => new(scale, scale * _verticalSign, 1f);
-
         private Rect HandRectAt(Vector2 position)
         {
             var rect = _hand.rect;
-            var yMin = _verticalSign > 0f ? rect.yMin : -rect.yMax;
-            var yMax = _verticalSign > 0f ? rect.yMax : -rect.yMin;
-            return Rect.MinMaxRect(position.x + rect.xMin, position.y + yMin, position.x + rect.xMax, position.y + yMax);
+            return new Rect(position + rect.position, rect.size);
         }
 
         private static Rect Union(Rect a, Rect b)

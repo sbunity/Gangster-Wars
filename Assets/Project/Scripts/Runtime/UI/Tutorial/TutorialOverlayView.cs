@@ -48,7 +48,6 @@ namespace SBabchuk.Runtime.UI.Tutorial
         [Header("Layout")]
         [SerializeField, Min(0f)] private float _captionSpacing = 36f;
         [SerializeField, Min(0f)] private float _screenMargin = 32f;
-        [SerializeField, Range(0f, 1f)] private float _pointDownBelowScreenHeight = 0.35f;
         [SerializeField, Min(0f)] private float _fadeDuration = 0.2f;
 
         private readonly Rect[] _captionCandidates = new Rect[6];
@@ -115,7 +114,7 @@ namespace SBabchuk.Runtime.UI.Tutorial
                 LayoutRebuilder.ForceRebuildLayoutImmediate(_caption);
             }
 
-            _pointer.Play(hint.Gesture, ShouldPointDown(hint.Anchor));
+            _pointer.Play(hint.Gesture);
             StartPulse();
             UpdateLayout();
             Fade(1f, null);
@@ -266,9 +265,6 @@ namespace SBabchuk.Runtime.UI.Tutorial
             var prompt = $"<size={Mathf.RoundToInt(_tapToContinueScale * 100f)}%>{_tapToContinuePrompt}</size>";
             return string.IsNullOrEmpty(hint.Caption) ? prompt : $"{hint.Caption}\n{prompt}";
         }
-
-        private bool ShouldPointDown(ITutorialAnchor anchor)
-            => anchor != null && anchor.IsValid && anchor.ScreenRect.center.y < Screen.height * _pointDownBelowScreenHeight;
 
         private void StartPulse()
         {
