@@ -67,11 +67,15 @@ namespace SBabchuk.Runtime.Tutorial.Steps
         {
         }
 
+        protected virtual UniTask ShowIntroAsync(ITutorialTargetRegistry targets, ITutorialView view, CancellationToken cancellationToken)
+            => UniTask.CompletedTask;
+
         private async UniTaskVoid ShowHintAsync(CancellationToken cancellationToken)
         {
             if (HintDelay > 0f)
                 await UniTask.Delay(TimeSpan.FromSeconds(HintDelay), true, cancellationToken: cancellationToken);
 
+            await ShowIntroAsync(_targets, _view, cancellationToken);
             var target = await _targets.WaitForAsync(Target, cancellationToken);
             _view.Show(new TutorialHint(target, Caption, TutorialGesture.Tap, TutorialInputMode.TargetOnly, true));
         }

@@ -228,7 +228,8 @@ namespace SBabchuk.Runtime
         Showroom = 11,
         StoreTabButton = 12,
         Garage = 13,
-        City = 14,
+        Downtown = 14,
+        Districts = 15,
     }
 
     public enum TutorialGesture

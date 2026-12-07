@@ -31,7 +31,9 @@ MonoBehaviour:
   _starsHintDuration: 2.5
   _winBackToMenuCaption: Head back to gear up for the next fight
   _garageUpgradesCaption: Upgrade your guns, barricades and gangsters in the garage
-  _cityCaption: Tap the city to keep taking it over and pick a level
+  _districtsCaption: These are the districts you're going to take over
+  _districtsMinDuration: 0.5
+  _downtownCaption: Let's start here
   _garageStoreCaption: New gear is waiting in the garage
   _upgradeWeapon: 0
   _upgradeCaption: Upgrade your weapon

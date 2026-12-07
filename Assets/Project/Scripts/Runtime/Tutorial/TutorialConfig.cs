@@ -41,7 +41,9 @@ namespace SBabchuk.Runtime.Tutorial
 
         [Header("Hub")]
         [SerializeField] private string _garageUpgradesCaption = "Upgrade your guns, barricades and gangsters in the garage";
-        [SerializeField] private string _cityCaption = "Tap the city to keep taking it over and pick a level";
+        [SerializeField] private string _districtsCaption = "These are the districts you're going to take over";
+        [SerializeField, Min(0f)] private float _districtsMinDuration = 0.5f;
+        [SerializeField] private string _downtownCaption = "Let's start here";
         [SerializeField] private string _garageStoreCaption = "New gear is waiting in the garage";
 
         [Header("Menu")]
@@ -106,7 +108,9 @@ namespace SBabchuk.Runtime.Tutorial
         public string WinBackToMenuCaption => _winBackToMenuCaption;
 
         public string GarageUpgradesCaption => _garageUpgradesCaption;
-        public string CityCaption => _cityCaption;
+        public string DistrictsCaption => _districtsCaption;
+        public float DistrictsMinDuration => _districtsMinDuration;
+        public string DowntownCaption => _downtownCaption;
         public string GarageStoreCaption => _garageStoreCaption;
 
         public WeaponsName UpgradeWeapon => _upgradeWeapon;
