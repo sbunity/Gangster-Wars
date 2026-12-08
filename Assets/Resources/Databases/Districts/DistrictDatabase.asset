@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8e1a349035004d845900814e7bb25796, type: 3}
+  m_Name: DistrictDatabase
+  m_EditorClassIdentifier: Assembly-CSharp::SBabchuk.Runtime.Databases.Districts.DistrictDatabase
+  _districts:
+  - {fileID: 11400000, guid: 0d9ff8b79c51b664a90eba65a2bb5395, type: 2}
+  - {fileID: 11400000, guid: 758155801fdff6949a486aa389c831d3, type: 2}
+  - {fileID: 11400000, guid: 24d36c8ccdf468f4da073e9f0c73b030, type: 2}

@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1f931d154f5038c46b288ec4c6e27184, type: 3}
+  m_Name: Downtown
+  m_EditorClassIdentifier: Assembly-CSharp::SBabchuk.Runtime.Databases.Districts.DistrictConfig
+  _id: 0
+  _chapters:
+  - {fileID: 11400000, guid: f71bb817a4249314bbae0e7b5b51d7a0, type: 2}
+  - {fileID: 11400000, guid: d087853e00af8af46bb4d78822bcdfc3, type: 2}
+  - {fileID: 11400000, guid: 14be936e7a518074bbc387f45a126dc5, type: 2}
+  - {fileID: 11400000, guid: 65e754e834e9ceb4a8bca6114a5bdec7, type: 2}
+  _chapterScrollView:
+    _guid: ddb405d3662a44046bbe1abf1fae7868
+    _path: Districts/DowntownChaptersScrollView
+  _unlockMode: 0
+  _completionConditions:
+  - rid: 2877713490373247044
+  _unlockedArt:
+    _building: {fileID: 21300000, guid: 51b5708637678ef4cbb66c46be36d4e8, type: 3}
+    _label: {fileID: 21300000, guid: 98d98dde3f9c4f0439f1fbb87c2a6999, type: 3}
+  _lockedArt:
+    _building: {fileID: 0}
+    _label: {fileID: 0}
+  references:
+    version: 2
+    RefIds:
+    - rid: 2877713490373247044
+      type: {class: AllLevelsCompletedCondition, ns: SBabchuk.Runtime.Databases.Districts.Conditions,
+        asm: Assembly-CSharp}
+      data: 

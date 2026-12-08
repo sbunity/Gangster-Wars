@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Threading;
 using Cysharp.Threading.Tasks;
 using DG.Tweening;
@@ -15,6 +16,13 @@ namespace SBabchuk.Runtime.UI.Intro
         [SerializeField] private UIIntroAnimation[] _animations = Array.Empty<UIIntroAnimation>();
 
         private Sequence _sequence;
+
+        public void Insert(int index, UIIntroAnimation animation)
+        {
+            var animations = new List<UIIntroAnimation>(_animations);
+            animations.Insert(Mathf.Clamp(index, 0, animations.Count), animation);
+            _animations = animations.ToArray();
+        }
 
         public void Hide()
         {

@@ -1,3 +1,4 @@
+using SBabchuk.Runtime.Databases.Districts;
 using SBabchuk.Runtime.Tutorial.Steps;
 using SBabchuk.Runtime.UI.Intro;
 using SBabchuk.Runtime.UI.Tutorial;
@@ -10,10 +11,12 @@ namespace SBabchuk.Runtime.Installers
     {
         [SerializeField] private TutorialOverlayView _tutorialView;
         [SerializeField] private UIIntroView _uiIntro;
+        [SerializeField] private DistrictDatabase _districts;
 
         public override void InstallBindings()
         {
             SceneIntroInstaller.Install(Container, _uiIntro);
+            DistrictsInstaller.Install(Container, _districts);
 
             TutorialInstaller.Install(Container, _tutorialView, new[]
             {

@@ -1,6 +1,9 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
+using SBabchuk.Runtime.Databases.Districts;
 using SBabchuk.Runtime.Services.Contracts;
+using SBabchuk.Runtime.UI.Intro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
@@ -8,47 +11,44 @@ using Zenject;
 
 namespace SBabchuk.Runtime.UI.LevelSelect
 {
-    public sealed class LevelChapterCarouselController : MonoBehaviour, IBeginDragHandler, IEndDragHandler
+    public sealed class LevelChapterCarouselController : MonoBehaviour, IChapterPager, IBeginDragHandler, IEndDragHandler
     {
         [SerializeField] private ScrollRect _scrollRect;
-        [SerializeField] private Button _previousButton;
-        [SerializeField] private Button _nextButton;
         [SerializeField] private List<LevelChapterPanelView> _chapterPanels = new();
+        [SerializeField] private UIIntroAnimation _introAnimation;
         [SerializeField] private float _snapDuration = 0.28f;
         [SerializeField] private float _swipeThreshold = 80f;
 
         private readonly CarouselSlotLayout _layout = new CarouselSlotLayout();
 
-        private IAssetProvider _assetProvider;
-        private IPlayerProgressService _progressService;
+        private DistrictConfig _district;
+        private ILevelProgressionService _progression;
         private Coroutine _snapCoroutine;
         private int _currentChapterIndex;
         private float _dragStartPosition;
         private bool _isInitialized;
 
+        public event Action ChapterChanged;
+
+        public int ChapterCount => _chapterPanels.Count;
+        public int CurrentChapterIndex => _currentChapterIndex;
+        public UIIntroAnimation IntroAnimation => _introAnimation;
+
         [Inject]
-        public void Construct(IAssetProvider assetProvider, IPlayerProgressService progressService)
+        public void Construct(DistrictConfig district, ILevelProgressionService progression)
         {
-            _assetProvider = assetProvider;
-            _progressService = progressService;
-        }
-
-        private void Awake()
-        {
-            if (_previousButton != null)
-                _previousButton.onClick.AddListener(ShowPreviousChapter);
-
-            if (_nextButton != null)
-                _nextButton.onClick.AddListener(ShowNextChapter);
+            _district = district;
+            _progression = progression;
         }
 
         private IEnumerator Start()
         {
+            BindChapters();
+
             yield return null;
 
             RebuildContentLayout();
-            InitializeChapters();
-            SetChapter(GetInitialChapterIndex(), true);
+            SetChapter(_progression.GetFrontierChapterIndex(_district.Chapters), true);
             _isInitialized = true;
         }
 
@@ -59,15 +59,6 @@ namespace SBabchuk.Runtime.UI.LevelSelect
 
             RebuildContentLayout();
             SetChapter(_currentChapterIndex, true);
-        }
-
-        private void OnDestroy()
-        {
-            if (_previousButton != null)
-                _previousButton.onClick.RemoveListener(ShowPreviousChapter);
-
-            if (_nextButton != null)
-                _nextButton.onClick.RemoveListener(ShowNextChapter);
         }
 
         public void OnBeginDrag(PointerEventData eventData)
@@ -95,15 +86,15 @@ namespace SBabchuk.Runtime.UI.LevelSelect
             SetChapter(delta < 0f ? _currentChapterIndex + 1 : _currentChapterIndex - 1, false);
         }
 
-        private void ShowPreviousChapter()
+        public void ShowPrevious()
             => SetChapter(_currentChapterIndex - 1, false);
 
-        private void ShowNextChapter()
+        public void ShowNext()
             => SetChapter(_currentChapterIndex + 1, false);
 
-        private void InitializeChapters()
+        private void BindChapters()
         {
-            var chapters = _assetProvider.LevelDatabase.Chapters;
+            var chapters = _district.Chapters;
             var count = Mathf.Min(_chapterPanels.Count, chapters.Count);
 
             for (var i = 0; i < count; i++)
@@ -126,19 +117,6 @@ namespace SBabchuk.Runtime.UI.LevelSelect
             _scrollRect.content.sizeDelta = new Vector2(_layout.ContentWidth, viewportSize.y);
         }
 
-        private int GetInitialChapterIndex()
-        {
-            var chapters = _assetProvider.LevelDatabase.Chapters;
-            var currentChapterId = _progressService.CurrentChapterId;
-            for (var i = 0; i < chapters.Count; i++)
-            {
-                if (chapters[i] != null && chapters[i].Id == currentChapterId)
-                    return i;
-            }
-
-            return 0;
-        }
-
         private void SetChapter(int index, bool immediate)
         {
             if (_chapterPanels.Count == 0)
@@ -146,7 +124,7 @@ namespace SBabchuk.Runtime.UI.LevelSelect
 
             _scrollRect.StopMovement();
             _currentChapterIndex = Mathf.Clamp(index, 0, _chapterPanels.Count - 1);
-            UpdateArrowState();
+            ChapterChanged?.Invoke();
 
             if (_snapCoroutine != null)
             {
@@ -190,15 +168,6 @@ namespace SBabchuk.Runtime.UI.LevelSelect
                 return;
 
             _scrollRect.horizontalNormalizedPosition = value;
-        }
-
-        private void UpdateArrowState()
-        {
-            if (_previousButton != null)
-                _previousButton.gameObject.SetActive(_currentChapterIndex > 0);
-
-            if (_nextButton != null)
-                _nextButton.gameObject.SetActive(_currentChapterIndex < _chapterPanels.Count - 1);
         }
     }
 }

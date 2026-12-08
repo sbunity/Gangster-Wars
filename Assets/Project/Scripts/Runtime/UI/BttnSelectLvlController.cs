@@ -1,5 +1,4 @@
 using System;
-using System.Collections;
 using System.Collections.Generic;
 using Cysharp.Threading.Tasks;
 using SBabchuk.Runtime.Services.Contracts;
@@ -7,7 +6,6 @@ using UnityEngine;
 using UnityEngine.UI;
 using Zenject;
 using UnityEngine.Serialization;
-using SBabchuk.Runtime.Databases.Levels;
 
 namespace SBabchuk.Runtime.UI
 {
@@ -15,13 +13,6 @@ namespace SBabchuk.Runtime.UI
     {
         [SerializeField]
         private int _levelId = -1;
-
-        [SerializeField, FormerlySerializedAs("level")]
-        private LevelsName _level;
-
-        [SerializeField, FormerlySerializedAs("isCompleted")]
-        private mySwitch _isCompleted;
-        public mySwitch IsCompleted { get => _isCompleted; set => _isCompleted = value; }
 
         [SerializeField, FormerlySerializedAs("tittle")]
         private Text _title;
@@ -35,63 +26,48 @@ namespace SBabchuk.Runtime.UI
         [SerializeField, FormerlySerializedAs("starsSprite")]
         private List<Sprite> _starsSprite;
 
-        [SerializeField, FormerlySerializedAs("predecessors")]
-        private List<BttnSelectLvlController> _predecessors = new List<BttnSelectLvlController>();
-
         [SerializeField]
         private UIPulseAnimation _nextLevelPulse;
 
-        private LevelDatabase _database;
-        private Level _properties;
         private IAssetProvider _assetProvider;
         private IPlayerProgressService _progressService;
+        private ILevelProgressionService _progression;
         private ISceneTransitionService _sceneTransitionService;
         private ISceneIntro _sceneIntro;
+        private bool _isUnlocked;
 
-        public int LevelId => _levelId >= 0 ? _levelId : (int)_level;
+        public int LevelId => _levelId;
 
         [Inject]
-        public void Construct(IAssetProvider assetProvider, IPlayerProgressService progressService, ISceneTransitionService sceneTransitionService, ISceneIntro sceneIntro)
+        public void Construct(
+            IAssetProvider assetProvider,
+            IPlayerProgressService progressService,
+            ILevelProgressionService progression,
+            ISceneTransitionService sceneTransitionService,
+            ISceneIntro sceneIntro)
         {
             _assetProvider = assetProvider;
             _progressService = progressService;
+            _progression = progression;
             _sceneTransitionService = sceneTransitionService;
             _sceneIntro = sceneIntro;
         }
 
-        private IEnumerator Start()
-        {
-            _database = _assetProvider.LevelDatabase;
-            Init(LevelId);
-
-            yield return null;
-
-            RefreshLockState();
-            PulseIfNextLevelAsync().Forget();
-        }
-
-        public void Init(LevelsName targetLevel)
-            => Init((int)targetLevel);
-
         public void Init(int levelId)
         {
             _levelId = levelId;
-            _properties = _database.GetLevel(levelId);
-            if (_properties == null)
+            var level = _assetProvider.LevelDatabase.GetLevel(levelId);
+            if (level == null)
                 return;
 
-            _title.text = _properties.Name;
-            var levelShortInfo = _progressService.GetLevelShortInfo(levelId);
-            if (levelShortInfo == null)
-                return;
+            _title.text = level.Name;
+            _isUnlocked = _progression.IsUnlocked(levelId);
+            _lockImg.SetActive(!_isUnlocked);
+            _stars.enabled = _isUnlocked;
+            _stars.sprite = GetSpriteStar(_progressService.GetLevelShortInfo(levelId)?.Stars ?? 0);
 
-            _isCompleted = levelShortInfo.IsCompleted;
-            _stars.sprite = GetSpriteStar(levelShortInfo.Stars);
-        }
-
-        public void SetPredecessors(List<BttnSelectLvlController> predecessors)
-        {
-            _predecessors = predecessors ?? new List<BttnSelectLvlController>();
+            if (_isUnlocked && !_progression.IsCompleted(levelId))
+                PulseAfterIntroAsync().Forget();
         }
 
         public Sprite GetSpriteStar(int value)
@@ -99,25 +75,9 @@ namespace SBabchuk.Runtime.UI
             return _starsSprite[value];
         }
 
-        public void RefreshLockState()
+        private async UniTaskVoid PulseAfterIntroAsync()
         {
-            var isLocked = false;
-            foreach (var predecessor in _predecessors)
-            {
-                if (predecessor != null && predecessor.IsCompleted != mySwitch.On)
-                {
-                    isLocked = true;
-                    break;
-                }
-            }
-
-            _lockImg.SetActive(isLocked);
-            _stars.enabled = !_lockImg.activeSelf;
-        }
-
-        private async UniTaskVoid PulseIfNextLevelAsync()
-        {
-            if (_nextLevelPulse == null || _lockImg.activeSelf || _isCompleted == mySwitch.On)
+            if (_nextLevelPulse == null)
                 return;
 
             try
@@ -132,9 +92,9 @@ namespace SBabchuk.Runtime.UI
 
         public void StartLevel()
         {
-            if (_lockImg.activeSelf)
+            if (!_isUnlocked)
                 return;
-                
+
             _progressService.SetCurrentLevel(LevelId);
             _sceneTransitionService.TransitionToAsync(Scene.GameScene).Forget();
         }

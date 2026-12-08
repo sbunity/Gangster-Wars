@@ -65,6 +65,15 @@ namespace SBabchuk.Runtime.Databases.Levels
             return hasNext;
         }
 
+        public bool TryGetPreviousLevelId(int levelId, out int previousLevelId)
+        {
+            var levels = Levels;
+            var index = levels.FindIndex(level => level != null && level.Id == levelId);
+            var hasPrevious = index > 0 && levels[index - 1] != null;
+            previousLevelId = hasPrevious ? levels[index - 1].Id : -1;
+            return hasPrevious;
+        }
+
         public ChapterDatabase GetChapter(int id)
         {
             if (_chapters == null)

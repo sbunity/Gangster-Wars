@@ -36,6 +36,7 @@ namespace SBabchuk.Runtime.Installers
             Container.Bind<ILoadingScreenFactory>().To<LoadingScreenFactory>().AsSingle()
                 .WithArguments(_loadingScreenPrefab);
             Container.Bind<ISceneTransitionService>().To<SceneTransitionService>().AsSingle();
+            Container.Bind<IDistrictNavigationService>().To<DistrictNavigationService>().AsSingle();
             Container.Bind<ISceneIntro>().To<NoSceneIntro>().AsSingle();
             Container.BindInterfacesTo<LevelService>().AsSingle();
             Container.Bind<IDamageService>().To<DamageService>().AsSingle();
@@ -87,6 +88,7 @@ namespace SBabchuk.Runtime.Installers
             Container.Bind<IPlayerProgressFactory>().To<PlayerProgressFactory>().AsSingle();
             Container.Bind<IPlayerProgressRepository>().To<PlayerProgressRepository>().AsSingle();
             Container.Bind<IPlayerProgressService>().To<PlayerProgressService>().AsSingle();
+            Container.Bind<ILevelProgressionService>().To<LevelProgressionService>().AsSingle();
             Container.BindInterfacesTo<PlayerCoinBalance>().AsSingle();
             Container.Bind<ITutorialProgressService>().To<TutorialProgressService>().AsSingle();
             Container.Bind<ICarSkinService>().To<CarSkinService>().AsSingle();

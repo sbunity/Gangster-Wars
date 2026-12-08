@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using SBabchuk.Runtime.Advertisement;
+using SBabchuk.Runtime.Databases;
 using SBabchuk.Runtime.Databases.BombStore;
 using SBabchuk.Runtime.Databases.Bullets;
 using SBabchuk.Runtime.Databases.CarSkins;
@@ -56,6 +57,18 @@ namespace SBabchuk.Runtime.Services
                 return asset;
 #endif
             return Resources.Load<T>("Databases/" + typeof(T).Name);
+        }
+
+        public T Load<T>(ResourceReference<T> reference) where T : UnityEngine.Object
+        {
+            if (reference == null || reference.IsEmpty)
+                return null;
+
+            if (!typeof(Component).IsAssignableFrom(typeof(T)))
+                return Resources.Load<T>(reference.Path);
+
+            var prefab = Resources.Load<GameObject>(reference.Path);
+            return prefab != null ? prefab.GetComponent<T>() : null;
         }
 
         private T GetDatabase<T>() where T : UnityEngine.Object

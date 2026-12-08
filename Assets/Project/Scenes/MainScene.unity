@@ -3490,7 +3490,8 @@ GameObject:
   m_Component:
   - component: {fileID: 1032391913}
   - component: {fileID: 1032391915}
-  - component: {fileID: 1032391914}
+  - component: {fileID: 1032391916}
+  - component: {fileID: 1032391917}
   m_Layer: 0
   m_Name: Downtown
   m_TagString: Untagged
@@ -3516,19 +3517,6 @@ Transform:
   - {fileID: 1390550523}
   m_Father: {fileID: 1990870644}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1032391914
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1032391912}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6bed052d164509b4992f9becceb44b9e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SBabchuk.Runtime.UI.SceneTapTransition
-  _target: 1
 --- !u!60 &1032391915
 PolygonCollider2D:
   m_ObjectHideFlags: 0
@@ -3612,6 +3600,40 @@ PolygonCollider2D:
       - {x: -3.2725224, y: -1.493243}
       - {x: -3.5608108, y: -1.731982}
   m_UseDelaunayMesh: 1
+--- !u!114 &1032391916
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1032391912}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2b070439d9b6f3b479a8cd72f638e1af, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SBabchuk.Runtime.UI.DistrictTapTransition
+  _district: {fileID: 11400000, guid: 0d9ff8b79c51b664a90eba65a2bb5395, type: 2}
+--- !u!114 &1032391917
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1032391912}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ace8673318648504fa13b234b8652d66, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SBabchuk.Runtime.UI.DistrictView
+  _district: {fileID: 11400000, guid: 0d9ff8b79c51b664a90eba65a2bb5395, type: 2}
+  _unlockedArt:
+    _root: {fileID: 0}
+    _building: {fileID: 1990807389}
+    _label: {fileID: 644602756}
+  _lockedArt:
+    _root: {fileID: 0}
+    _building: {fileID: 0}
+    _label: {fileID: 0}
 --- !u!1 &1036991470
 GameObject:
   m_ObjectHideFlags: 0
@@ -3713,6 +3735,8 @@ GameObject:
   m_Component:
   - component: {fileID: 1092689250}
   - component: {fileID: 1092689251}
+  - component: {fileID: 1092689253}
+  - component: {fileID: 1092689252}
   m_Layer: 0
   m_Name: BusinessDistrict
   m_TagString: Untagged
@@ -3812,6 +3836,40 @@ PolygonCollider2D:
       - {x: -1.5247748, y: -0.7522521}
       - {x: -1.6689188, y: -0.87387395}
   m_UseDelaunayMesh: 1
+--- !u!114 &1092689252
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1092689249}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2b070439d9b6f3b479a8cd72f638e1af, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SBabchuk.Runtime.UI.DistrictTapTransition
+  _district: {fileID: 11400000, guid: 758155801fdff6949a486aa389c831d3, type: 2}
+--- !u!114 &1092689253
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1092689249}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ace8673318648504fa13b234b8652d66, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SBabchuk.Runtime.UI.DistrictView
+  _district: {fileID: 11400000, guid: 758155801fdff6949a486aa389c831d3, type: 2}
+  _unlockedArt:
+    _root: {fileID: 1004993762}
+    _building: {fileID: 118073553}
+    _label: {fileID: 2135350128}
+  _lockedArt:
+    _root: {fileID: 1303177690}
+    _building: {fileID: 120157730}
+    _label: {fileID: 1325222204}
 --- !u!1 &1156765319
 GameObject:
   m_ObjectHideFlags: 0
@@ -4095,6 +4153,8 @@ GameObject:
   m_Component:
   - component: {fileID: 1248212077}
   - component: {fileID: 1248212078}
+  - component: {fileID: 1248212080}
+  - component: {fileID: 1248212079}
   m_Layer: 0
   m_Name: Industrial
   m_TagString: Untagged
@@ -4202,6 +4262,40 @@ PolygonCollider2D:
       - {x: -1.2004504, y: -1.0540538}
       - {x: -1.2725234, y: -0.8558557}
   m_UseDelaunayMesh: 1
+--- !u!114 &1248212079
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1248212076}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2b070439d9b6f3b479a8cd72f638e1af, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SBabchuk.Runtime.UI.DistrictTapTransition
+  _district: {fileID: 11400000, guid: 24d36c8ccdf468f4da073e9f0c73b030, type: 2}
+--- !u!114 &1248212080
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1248212076}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ace8673318648504fa13b234b8652d66, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SBabchuk.Runtime.UI.DistrictView
+  _district: {fileID: 11400000, guid: 24d36c8ccdf468f4da073e9f0c73b030, type: 2}
+  _unlockedArt:
+    _root: {fileID: 61670601}
+    _building: {fileID: 702925336}
+    _label: {fileID: 1697724648}
+  _lockedArt:
+    _root: {fileID: 562489305}
+    _building: {fileID: 649342053}
+    _label: {fileID: 1244584906}
 --- !u!1 &1292188710
 GameObject:
   m_ObjectHideFlags: 0
@@ -4496,6 +4590,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SBabchuk.Runtime.Installers.MainSceneInstaller
   _tutorialView: {fileID: 2014135846}
   _uiIntro: {fileID: 1917685700}
+  _districts: {fileID: 11400000, guid: 1cd024f6a5c1aed409efb03d758404d5, type: 2}
 --- !u!1 &1372478685
 GameObject:
   m_ObjectHideFlags: 0

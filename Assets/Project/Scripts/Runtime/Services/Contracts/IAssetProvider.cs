@@ -1,5 +1,6 @@
 using UnityEngine;
 using SBabchuk.Runtime.Advertisement;
+using SBabchuk.Runtime.Databases;
 using SBabchuk.Runtime.Databases.BombStore;
 using SBabchuk.Runtime.Databases.Bullets;
 using SBabchuk.Runtime.Databases.CarSkins;
@@ -43,6 +44,7 @@ namespace SBabchuk.Runtime.Services.Contracts
         IAPRewardsConfig IAPRewardsConfig { get; }
 
         T LoadAsset<T>() where T : Object;
+        T Load<T>(ResourceReference<T> reference) where T : Object;
         GameObject LoadPrefab(NamesPool pool, int id);
     }
 }
