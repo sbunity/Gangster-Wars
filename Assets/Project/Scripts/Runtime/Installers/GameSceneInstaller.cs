@@ -116,6 +116,9 @@ namespace SBabchuk.Runtime.Installers
                     .Create(ctx.Container.Resolve<IPlayerProgressService>().CurrentLevelId, _backgroundRoot))
                 .AsSingle()
                 .NonLazy();
+            Container.Bind<ICameraBounds>()
+                .FromMethod(ctx => ctx.Container.Resolve<LevelBackground>().CameraBounds)
+                .AsSingle();
         }
 
         private static IBarricadeDamagePolicy CreateBarricadeDamagePolicy(InjectContext context)

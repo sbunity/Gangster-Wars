@@ -1,4 +1,6 @@
 using SBabchuk.Runtime.Databases.Districts;
+using SBabchuk.Runtime.Gameplay.Cameras;
+using SBabchuk.Runtime.Services.Contracts;
 using SBabchuk.Runtime.Tutorial.Steps;
 using SBabchuk.Runtime.UI.Intro;
 using SBabchuk.Runtime.UI.Tutorial;
@@ -12,9 +14,11 @@ namespace SBabchuk.Runtime.Installers
         [SerializeField] private TutorialOverlayView _tutorialView;
         [SerializeField] private UIIntroView _uiIntro;
         [SerializeField] private DistrictDatabase _districts;
+        [SerializeField] private CameraBounds _cameraBounds;
 
         public override void InstallBindings()
         {
+            Container.Bind<ICameraBounds>().FromInstance(_cameraBounds).AsSingle();
             SceneIntroInstaller.Install(Container, _uiIntro);
             DistrictsInstaller.Install(Container, _districts);
 

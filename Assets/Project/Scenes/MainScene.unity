@@ -1371,6 +1371,7 @@ GameObject:
   - component: {fileID: 383520644}
   - component: {fileID: 383520646}
   - component: {fileID: 383520645}
+  - component: {fileID: 383520647}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -1452,6 +1453,19 @@ Camera:
   m_OcclusionCulling: 1
   m_StereoConvergence: 10
   m_StereoSeparation: 0.022
+--- !u!114 &383520647
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 383520643}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 457a4ef11ea156c419a882fddc22bb57, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SBabchuk.Runtime.Gameplay.Cameras.CameraBoundsFitter
+  _edgeMargin: 0
 --- !u!1 &477235338
 GameObject:
   m_ObjectHideFlags: 0
@@ -4591,6 +4605,7 @@ MonoBehaviour:
   _tutorialView: {fileID: 2014135846}
   _uiIntro: {fileID: 1917685700}
   _districts: {fileID: 11400000, guid: 1cd024f6a5c1aed409efb03d758404d5, type: 2}
+  _cameraBounds: {fileID: 2139928438}
 --- !u!1 &1372478685
 GameObject:
   m_ObjectHideFlags: 0
@@ -6656,6 +6671,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2139928437}
+  - component: {fileID: 2139928438}
   m_Layer: 0
   m_Name: Layers
   m_TagString: Untagged
@@ -6693,6 +6709,24 @@ Transform:
   - {fileID: 1947438561}
   m_Father: {fileID: 2109890233}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2139928438
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2139928436}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8abbd6ce9e9f9fe45a8ba9f575eb18e8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SBabchuk.Runtime.Gameplay.Cameras.CameraBounds
+  _localArea:
+    serializedVersion: 2
+    x: -12.992814
+    y: -6.268018
+    width: 25.985628
+    height: 12.536036
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

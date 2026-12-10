@@ -292,4 +292,14 @@ namespace SBabchuk.Runtime.Architecture
 
         public Rect NormalizedArea { get; }
     }
+
+    public readonly struct ScreenResolutionChangedSignal
+    {
+        public ScreenResolutionChangedSignal(Vector2Int resolution)
+        {
+            Resolution = resolution;
+        }
+
+        public Vector2Int Resolution { get; }
+    }
 }

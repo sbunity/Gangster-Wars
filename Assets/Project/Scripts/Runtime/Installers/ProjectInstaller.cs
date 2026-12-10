@@ -53,7 +53,7 @@ namespace SBabchuk.Runtime.Installers
             Container.BindInterfacesTo<MusicService>().AsSingle();
             Container.Bind<UISoundsConfig>().FromInstance(_uiSounds).AsSingle();
             Container.Bind<IInputService>().To<InputService>().AsSingle();
-            BindSafeArea();
+            BindScreen();
             BindVibration();
             BindMonetization();
         }
@@ -73,10 +73,11 @@ namespace SBabchuk.Runtime.Installers
             Container.BindInterfacesTo<IAPRewardService>().AsSingle();
         }
 
-        private void BindSafeArea()
+        private void BindScreen()
         {
             Container.Bind<IScreenSafeAreaSource>().To<ScreenSafeAreaSource>().AsSingle();
             Container.BindInterfacesTo<SafeAreaService>().AsSingle();
+            Container.BindInterfacesTo<ScreenResolutionWatcher>().AsSingle();
         }
 
         private void BindProgress()
@@ -140,6 +141,7 @@ namespace SBabchuk.Runtime.Installers
             Container.DeclareSignal<UIPanelReplaceSignal>().OptionalSubscriber();
             Container.DeclareSignal<SceneTransitionStartedSignal>().OptionalSubscriber();
             Container.DeclareSignal<SafeAreaChangedSignal>().OptionalSubscriber();
+            Container.DeclareSignal<ScreenResolutionChangedSignal>().OptionalSubscriber();
         }
     }
 }
