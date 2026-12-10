@@ -18,8 +18,8 @@ MonoBehaviour:
   - 91687A6357C9E0169C1471C98D0237EB
   _loadAdsOnStart: 1
   _bannerEnabled: 0
-  _interstitialEnabled: 1
-  _rewardedVideoEnabled: 1
+  _interstitialEnabled: 0
+  _rewardedVideoEnabled: 0
   _interstitialFirstStartDelay: 15
   _interstitialStartDelay: 15
   _interstitialShowingDelay: 15
@@ -50,7 +50,7 @@ MonoBehaviour:
         _iOSInterstitialID: ca-app-pub-3940256099942544/4411468910
         _androidRewardedVideoID: ca-app-pub-3940256099942544/5224354917
         _iOSRewardedVideoID: ca-app-pub-3940256099942544/1712485313
-        _useAppOpenAd: 1
+        _useAppOpenAd: 0
         _androidAppOpenAdID: ca-app-pub-3940256099942544/9257395921
         _iOSAppOpenAdID: ca-app-pub-3940256099942544/5575463023
         _appOpenAdExpirationHoursTime: 4
