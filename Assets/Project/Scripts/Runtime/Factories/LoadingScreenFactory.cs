@@ -1,5 +1,5 @@
 using SBabchuk.Runtime.Services.Contracts;
-using SBabchuk.Runtime.UI;
+using SBabchuk.Runtime.UI.Loading;
 using UnityEngine;
 using Zenject;
 

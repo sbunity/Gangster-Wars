@@ -1,4 +1,6 @@
+using System.Collections.Generic;
 using SBabchuk.Runtime.Advertisement;
+using SBabchuk.Runtime.Audio;
 using SBabchuk.Runtime.Bootstrap;
 using SBabchuk.Runtime.Purchasing;
 using SBabchuk.Runtime.Services;
@@ -24,6 +26,9 @@ namespace SBabchuk.Runtime.Installers
         [SerializeField]
         private IAPSettings _iapSettings;
 
+        [SerializeField]
+        private MusicTrack _startupMusic;
+
         public override void InstallBindings()
         {
             BindBootstrapSteps();
@@ -36,6 +41,8 @@ namespace SBabchuk.Runtime.Installers
         {
             Container.Bind<IBootstrapStep>().To<LegacySaveFilesCleanup>().AsSingle();
             Container.Bind<IBootstrapStep>().To<PlayerProgressLoadStep>().AsSingle();
+            Container.Bind<IBootstrapStep>().To<StartupMusicStep>().AsSingle()
+                .WithArgumentsExplicit(new List<TypeValuePair> { InjectUtil.CreateTypePair(_startupMusic) });
             Container.Bind<IBootstrapStep>().To<ATTConsentStep>().AsSingle().WithArguments(_attSettings);
             Container.Bind<IBootstrapStep>().To<UMPConsentStep>().AsSingle().WithArguments(_umpSettings);
             Container.Bind<IBootstrapStep>().To<AdsInitializeStep>().AsSingle().WithArguments(_adsSettings);

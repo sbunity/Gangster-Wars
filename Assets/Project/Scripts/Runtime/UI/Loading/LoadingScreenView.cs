@@ -3,7 +3,7 @@ using DG.Tweening;
 using SBabchuk.Runtime.Services.Contracts;
 using UnityEngine;
 
-namespace SBabchuk.Runtime.UI
+namespace SBabchuk.Runtime.UI.Loading
 {
     [RequireComponent(typeof(CanvasGroup))]
     public sealed class LoadingScreenView : MonoBehaviour, ILoadingScreen
@@ -11,10 +11,16 @@ namespace SBabchuk.Runtime.UI
         [SerializeField]
         private CanvasGroup _canvasGroup;
 
+        [SerializeField]
+        private LoadingProgressBarView _progressBar;
+
         [SerializeField, Min(0f)]
         private float _fadeDuration = 0.35f;
 
         private Tween _fadeTween;
+
+        public bool IsVisible { get; private set; }
+        public ILoadingProgress Progress => _progressBar;
 
         private void Reset() => _canvasGroup = GetComponent<CanvasGroup>();
 
@@ -28,31 +34,52 @@ namespace SBabchuk.Runtime.UI
             gameObject.SetActive(false);
         }
 
+        public void ShowInstantly()
+        {
+            _fadeTween?.Kill();
+            Open();
+            _canvasGroup.alpha = 1f;
+        }
+
         public UniTask ShowAsync()
         {
-            gameObject.SetActive(true);
-            SetBlocking(true);
+            Open();
             return FadeAsync(1f);
         }
 
         public async UniTask HideAsync()
         {
+            IsVisible = false;
             await FadeAsync(0f);
+
+            if (IsVisible)
+                return;
+
             SetBlocking(false);
             gameObject.SetActive(false);
         }
 
-        private async UniTask FadeAsync(float targetAlpha)
+        private void Open()
+        {
+            IsVisible = true;
+            gameObject.SetActive(true);
+            SetBlocking(true);
+        }
+
+        private UniTask FadeAsync(float targetAlpha)
         {
             _fadeTween?.Kill();
 
-            var completion = new UniTaskCompletionSource();
-            _fadeTween = DOTween
-                .To(() => _canvasGroup.alpha, value => _canvasGroup.alpha = value, targetAlpha, _fadeDuration)
-                .SetUpdate(true)
-                .OnComplete(() => completion.TrySetResult());
+            if (Mathf.Approximately(_canvasGroup.alpha, targetAlpha))
+                return UniTask.CompletedTask;
 
-            await completion.Task;
+            var completion = new UniTaskCompletionSource();
+            _fadeTween = _canvasGroup
+                .DOFade(targetAlpha, _fadeDuration)
+                .SetUpdate(true)
+                .OnKill(() => completion.TrySetResult());
+
+            return completion.Task;
         }
 
         private void SetBlocking(bool value)

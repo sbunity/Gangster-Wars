@@ -1,0 +1,1105 @@
+fileFormatVersion: 2
+guid: f0cd972340d7d4f46bd1366d8073601f
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 7340095867992768258
+    second: PSD_6_0
+  - first:
+      213: 5716317797335703871
+    second: PSD_6_1
+  - first:
+      213: -1321762650823761383
+    second: PSD_6_2
+  - first:
+      213: 3970248204965189805
+    second: PSD_6_3
+  - first:
+      213: -4081163772670324772
+    second: PSD_6_4
+  - first:
+      213: -2456461578240272867
+    second: PSD_6_5
+  - first:
+      213: 5872415664578504993
+    second: PSD_6_6
+  - first:
+      213: -7298528655145031106
+    second: PSD_6_7
+  - first:
+      213: -857592693872234507
+    second: PSD_6_8
+  - first:
+      213: 1903790598551972710
+    second: PSD_6_9
+  - first:
+      213: 8528797174030661304
+    second: PSD_6_10
+  - first:
+      213: -791424305193658209
+    second: PSD_6_11
+  - first:
+      213: 4735015723618042395
+    second: PSD_6_12
+  - first:
+      213: 2504140524773910084
+    second: PSD_6_13
+  - first:
+      213: -8677158717871241199
+    second: PSD_6_14
+  - first:
+      213: -3974357632454915355
+    second: PSD_6_15
+  - first:
+      213: -7299199264990346467
+    second: PSD_6_16
+  - first:
+      213: 5443526209224219335
+    second: PSD_6_17
+  - first:
+      213: 4655431825994297647
+    second: PSD_6_18
+  - first:
+      213: 1741881961057176478
+    second: PSD_6_19
+  - first:
+      213: -7606290518428334221
+    second: PSD_6_20
+  - first:
+      213: -663256012877259786
+    second: PSD_6_21
+  - first:
+      213: -3493527844372998839
+    second: PSD_6_22
+  - first:
+      213: 2379202407222664653
+    second: PSD_6_23
+  - first:
+      213: 4907348216911685956
+    second: PSD_6_24
+  - first:
+      213: 2194141848039891927
+    second: PSD_6_25
+  - first:
+      213: 7945516309385490076
+    second: PSD_6_26
+  - first:
+      213: 3917788735208631608
+    second: PSD_6_27
+  - first:
+      213: -6634425290085985080
+    second: PSD_6_28
+  - first:
+      213: 8766490827354931819
+    second: PSD_6_29
+  - first:
+      213: -1193204847093057510
+    second: PSD_6_30
+  - first:
+      213: 7232821661991034285
+    second: PSD_6_31
+  - first:
+      213: 4759717513979765424
+    second: PSD_6_32
+  - first:
+      213: -1950695678214785857
+    second: PSD_6_33
+  - first:
+      213: -6694482993376451052
+    second: PSD_6_34
+  - first:
+      213: -8169946162880362986
+    second: PSD_6_35
+  - first:
+      213: 21590681262443143
+    second: PSD_6_36
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 1024
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 1024
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: PSD_6_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1450
+        width: 214
+        height: 70
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 20f750d6d424dd560800000000000000
+      internalID: 7340095867992768258
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PSD_6_1
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1457
+        width: 14
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f31207510c0745f40800000000000000
+      internalID: 5716317797335703871
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PSD_6_2
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 2003
+        height: 1454
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91265404fd728ade0800000000000000
+      internalID: -1321762650823761383
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PSD_6_3
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1442
+        width: 12
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da8151705b7291730800000000000000
+      internalID: 3970248204965189805
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PSD_6_4
+      rect:
+        serializedVersion: 2
+        x: 12
+        y: 1446
+        width: 13
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cdfcac3fb2bcc57c0800000000000000
+      internalID: -4081163772670324772
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PSD_6_5
+      rect:
+        serializedVersion: 2
+        x: 15
+        y: 1457
+        width: 39
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d16d790a535e8edd0800000000000000
+      internalID: -2456461578240272867
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PSD_6_6
+      rect:
+        serializedVersion: 2
+        x: 15
+        y: 1458
+        width: 14
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 12924acfee20f7150800000000000000
+      internalID: 5872415664578504993
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PSD_6_7
+      rect:
+        serializedVersion: 2
+        x: 18
+        y: 1449
+        width: 16
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3a221f7bda66ba90800000000000000
+      internalID: -7298528655145031106
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PSD_6_8
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 1447
+        width: 17
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ff66c71df73914f0800000000000000
+      internalID: -857592693872234507
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PSD_6_9
+      rect:
+        serializedVersion: 2
+        x: 35
+        y: 1451
+        width: 17
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 66b2b61767f9b6a10800000000000000
+      internalID: 1903790598551972710
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PSD_6_10
+      rect:
+        serializedVersion: 2
+        x: 49
+        y: 1450
+        width: 23
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b6f37f97df5c5670800000000000000
+      internalID: 8528797174030661304
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PSD_6_11
+      rect:
+        serializedVersion: 2
+        x: 51
+        y: 1458
+        width: 12
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f98525e99cb4405f0800000000000000
+      internalID: -791424305193658209
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PSD_6_12
+      rect:
+        serializedVersion: 2
+        x: 52
+        y: 1443
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b128424a6b726b140800000000000000
+      internalID: 4735015723618042395
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PSD_6_13
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 1468
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4462fce2a8e70c220800000000000000
+      internalID: 2504140524773910084
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PSD_6_14
+      rect:
+        serializedVersion: 2
+        x: 71
+        y: 1446
+        width: 28
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 118c991ae1a849780800000000000000
+      internalID: -8677158717871241199
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PSD_6_15
+      rect:
+        serializedVersion: 2
+        x: 100
+        y: 1449
+        width: 13
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ea89235ace38d8c0800000000000000
+      internalID: -3974357632454915355
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PSD_6_16
+      rect:
+        serializedVersion: 2
+        x: 105
+        y: 1468
+        width: 11
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d134579f0f804ba90800000000000000
+      internalID: -7299199264990346467
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PSD_6_17
+      rect:
+        serializedVersion: 2
+        x: 113
+        y: 1450
+        width: 10
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ca965a0f3a4b8b40800000000000000
+      internalID: 5443526209224219335
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PSD_6_18
+      rect:
+        serializedVersion: 2
+        x: 125
+        y: 1448
+        width: 11
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f213078849a6b9040800000000000000
+      internalID: 4655431825994297647
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PSD_6_19
+      rect:
+        serializedVersion: 2
+        x: 135
+        y: 1464
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9b49792a686c2810800000000000000
+      internalID: 1741881961057176478
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PSD_6_20
+      rect:
+        serializedVersion: 2
+        x: 135
+        y: 1444
+        width: 15
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37748a6c217017690800000000000000
+      internalID: -7606290518428334221
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PSD_6_21
+      rect:
+        serializedVersion: 2
+        x: 141
+        y: 1461
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6fb1f4d9b24abc6f0800000000000000
+      internalID: -663256012877259786
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PSD_6_22
+      rect:
+        serializedVersion: 2
+        x: 177
+        y: 1445
+        width: 10
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 945163f5fee748fc0800000000000000
+      internalID: -3493527844372998839
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PSD_6_23
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1422
+        width: 45
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dcdd24bdbff940120800000000000000
+      internalID: 2379202407222664653
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PSD_6_24
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 1440
+        width: 19
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 449ea2af3376a1440800000000000000
+      internalID: 4907348216911685956
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PSD_6_25
+      rect:
+        serializedVersion: 2
+        x: 43
+        y: 1440
+        width: 10
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d3ac3fb268237e10800000000000000
+      internalID: 2194141848039891927
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PSD_6_26
+      rect:
+        serializedVersion: 2
+        x: 47
+        y: 1427
+        width: 30
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9eaef97cf4244e60800000000000000
+      internalID: 7945516309385490076
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PSD_6_27
+      rect:
+        serializedVersion: 2
+        x: 75
+        y: 1428
+        width: 31
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83d232be818ce5630800000000000000
+      internalID: 3917788735208631608
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PSD_6_28
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 1429
+        width: 23
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c49e8f6959cde3a0800000000000000
+      internalID: -6634425290085985080
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PSD_6_29
+      rect:
+        serializedVersion: 2
+        x: 138
+        y: 1439
+        width: 23
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b62063be5f4d8a970800000000000000
+      internalID: 8766490827354931819
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PSD_6_30
+      rect:
+        serializedVersion: 2
+        x: 168
+        y: 1437
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a187eb07382e07fe0800000000000000
+      internalID: -1193204847093057510
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PSD_6_31
+      rect:
+        serializedVersion: 2
+        x: 93
+        y: 1417
+        width: 22
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dadd9befaf4206460800000000000000
+      internalID: 7232821661991034285
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PSD_6_32
+      rect:
+        serializedVersion: 2
+        x: 117
+        y: 1423
+        width: 16
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b228f36cd9ed0240800000000000000
+      internalID: 4759717513979765424
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PSD_6_33
+      rect:
+        serializedVersion: 2
+        x: 148
+        y: 1432
+        width: 14
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb43e1bad9cbde4e0800000000000000
+      internalID: -1950695678214785857
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PSD_6_34
+      rect:
+        serializedVersion: 2
+        x: 152
+        y: 1425
+        width: 13
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41627e8bf2b6813a0800000000000000
+      internalID: -6694482993376451052
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PSD_6_35
+      rect:
+        serializedVersion: 2
+        x: 171
+        y: 1425
+        width: 12
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 616437740458e9e80800000000000000
+      internalID: -8169946162880362986
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PSD_6_36
+      rect:
+        serializedVersion: 2
+        x: 187
+        y: 1427
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 78a4b173c94bc4000800000000000000
+      internalID: 21590681262443143
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      PSD_6_0: 7340095867992768258
+      PSD_6_1: 5716317797335703871
+      PSD_6_10: 8528797174030661304
+      PSD_6_11: -791424305193658209
+      PSD_6_12: 4735015723618042395
+      PSD_6_13: 2504140524773910084
+      PSD_6_14: -8677158717871241199
+      PSD_6_15: -3974357632454915355
+      PSD_6_16: -7299199264990346467
+      PSD_6_17: 5443526209224219335
+      PSD_6_18: 4655431825994297647
+      PSD_6_19: 1741881961057176478
+      PSD_6_2: -1321762650823761383
+      PSD_6_20: -7606290518428334221
+      PSD_6_21: -663256012877259786
+      PSD_6_22: -3493527844372998839
+      PSD_6_23: 2379202407222664653
+      PSD_6_24: 4907348216911685956
+      PSD_6_25: 2194141848039891927
+      PSD_6_26: 7945516309385490076
+      PSD_6_27: 3917788735208631608
+      PSD_6_28: -6634425290085985080
+      PSD_6_29: 8766490827354931819
+      PSD_6_3: 3970248204965189805
+      PSD_6_30: -1193204847093057510
+      PSD_6_31: 7232821661991034285
+      PSD_6_32: 4759717513979765424
+      PSD_6_33: -1950695678214785857
+      PSD_6_34: -6694482993376451052
+      PSD_6_35: -8169946162880362986
+      PSD_6_36: 21590681262443143
+      PSD_6_4: -4081163772670324772
+      PSD_6_5: -2456461578240272867
+      PSD_6_6: 5872415664578504993
+      PSD_6_7: -7298528655145031106
+      PSD_6_8: -857592693872234507
+      PSD_6_9: 1903790598551972710
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

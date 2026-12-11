@@ -4,8 +4,8 @@ using SBabchuk.Runtime.Factories;
 using SBabchuk.Runtime.SafeArea;
 using SBabchuk.Runtime.Services;
 using SBabchuk.Runtime.Services.Contracts;
-using SBabchuk.Runtime.UI;
 using SBabchuk.Runtime.UI.Intro;
+using SBabchuk.Runtime.UI.Loading;
 using SBabchuk.Runtime.Vibration;
 using UnityEngine;
 using Zenject;
@@ -16,6 +16,9 @@ namespace SBabchuk.Runtime.Installers
     {
         [SerializeField]
         private LoadingScreenView _loadingScreenPrefab;
+
+        [SerializeField]
+        private SceneTransitionSettings _sceneTransitionSettings = new();
 
         [SerializeField]
         private UISoundsConfig _uiSounds;
@@ -35,7 +38,9 @@ namespace SBabchuk.Runtime.Installers
             Container.Bind<ISceneLoaderService>().To<SceneLoaderService>().AsSingle();
             Container.Bind<ILoadingScreenFactory>().To<LoadingScreenFactory>().AsSingle()
                 .WithArguments(_loadingScreenPrefab);
-            Container.Bind<ISceneTransitionService>().To<SceneTransitionService>().AsSingle();
+            Container.Bind<ILoadingScreen>().FromMethod(context => context.Container.Resolve<ILoadingScreenFactory>().Create()).AsSingle();
+            Container.Bind<ISceneTransitionService>().To<SceneTransitionService>().AsSingle()
+                .WithArguments(_sceneTransitionSettings);
             Container.Bind<IDistrictNavigationService>().To<DistrictNavigationService>().AsSingle();
             Container.Bind<ISceneIntro>().To<NoSceneIntro>().AsSingle();
             Container.BindInterfacesTo<LevelService>().AsSingle();

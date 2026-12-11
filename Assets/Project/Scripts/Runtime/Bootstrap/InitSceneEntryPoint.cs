@@ -10,20 +10,26 @@ namespace SBabchuk.Runtime.Bootstrap
     {
         private readonly IGameBootstrapper _bootstrapper;
         private readonly ISceneTransitionService _sceneTransitionService;
+        private readonly ILoadingScreen _loadingScreen;
         private readonly IFirstSceneRouter _firstSceneRouter;
         private readonly BootstrapSettings _settings;
         private readonly CancellationTokenSource _cancellation = new();
 
-        public InitSceneEntryPoint(IGameBootstrapper bootstrapper, ISceneTransitionService sceneTransitionService, IFirstSceneRouter firstSceneRouter, BootstrapSettings settings)
+        public InitSceneEntryPoint(IGameBootstrapper bootstrapper, ISceneTransitionService sceneTransitionService, ILoadingScreen loadingScreen, IFirstSceneRouter firstSceneRouter, BootstrapSettings settings)
         {
             _bootstrapper = bootstrapper;
             _sceneTransitionService = sceneTransitionService;
+            _loadingScreen = loadingScreen;
             _firstSceneRouter = firstSceneRouter;
             _settings = settings;
         }
 
         public void Initialize()
-            => RunAsync(_cancellation.Token).Forget();
+        {
+            _loadingScreen.Progress.Begin(_settings.MinDuration);
+            _loadingScreen.ShowInstantly();
+            RunAsync(_cancellation.Token).Forget();
+        }
 
         public void Dispose()
         {

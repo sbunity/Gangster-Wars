@@ -14,16 +14,17 @@ namespace SBabchuk.Runtime.Services
         private const float SmoothFrameSeconds = 1f / 30f;
 
         private readonly ISceneLoaderService _sceneLoaderService;
-        private readonly ILoadingScreenFactory _loadingScreenFactory;
+        private readonly ILoadingScreen _loadingScreen;
+        private readonly SceneTransitionSettings _settings;
         private readonly SignalBus _signalBus;
 
-        private ILoadingScreen _loadingScreen;
         private UniTaskCompletionSource _sceneReveal;
 
-        public SceneTransitionService(ISceneLoaderService sceneLoaderService, ILoadingScreenFactory loadingScreenFactory, SignalBus signalBus)
+        public SceneTransitionService(ISceneLoaderService sceneLoaderService, ILoadingScreen loadingScreen, SceneTransitionSettings settings, SignalBus signalBus)
         {
             _sceneLoaderService = sceneLoaderService;
-            _loadingScreenFactory = loadingScreenFactory;
+            _loadingScreen = loadingScreen;
+            _settings = settings;
             _signalBus = signalBus;
         }
 
@@ -33,15 +34,15 @@ namespace SBabchuk.Runtime.Services
         public async UniTask TransitionToAsync(string sceneName)
         {
             _signalBus.Fire(new SceneTransitionStartedSignal(sceneName));
-            var loadingScreen = GetOrCreateLoadingScreen();
             var sceneReveal = _sceneReveal = new UniTaskCompletionSource();
 
             try
             {
-                await loadingScreen.ShowAsync();
+                await ShowLoadingScreenAsync();
                 await _sceneLoaderService.LoadAsync(sceneName);
                 Time.timeScale = 1f;
                 await WaitForSceneToSettleAsync();
+                await _loadingScreen.Progress.CompleteAsync();
             }
             finally
             {
@@ -51,13 +52,22 @@ namespace SBabchuk.Runtime.Services
                 sceneReveal.TrySetResult();
             }
 
-            await loadingScreen.HideAsync();
+            await _loadingScreen.HideAsync();
         }
 
         public UniTask WaitForSceneRevealAsync(CancellationToken cancellationToken)
             => _sceneReveal == null
                 ? UniTask.CompletedTask
                 : _sceneReveal.Task.AttachExternalCancellation(cancellationToken);
+
+        private UniTask ShowLoadingScreenAsync()
+        {
+            if (_loadingScreen.IsVisible)
+                return UniTask.CompletedTask;
+
+            _loadingScreen.Progress.Begin(_settings.ExpectedLoadDuration);
+            return _loadingScreen.ShowAsync();
+        }
 
         private static async UniTask WaitForSceneToSettleAsync()
         {
@@ -69,8 +79,5 @@ namespace SBabchuk.Runtime.Services
                     break;
             }
         }
-
-        private ILoadingScreen GetOrCreateLoadingScreen()
-            => _loadingScreen ??= _loadingScreenFactory.Create();
     }
 }

@@ -15,8 +15,8 @@ namespace SBabchuk.Runtime.Services
             _signalBus = signalBus;
         }
 
-        public bool IsMusicEnabled => _repository.Progress.Music == mySwitch.On;
-        public bool IsSoundEnabled => _repository.Progress.Sound == mySwitch.On;
+        public bool IsMusicEnabled => _repository.IsLoaded && _repository.Progress.Music == mySwitch.On;
+        public bool IsSoundEnabled => _repository.IsLoaded && _repository.Progress.Sound == mySwitch.On;
 
         public void SetMusicEnabled(bool value)
         {
