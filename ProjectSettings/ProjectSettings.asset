@@ -12,7 +12,7 @@ PlayerSettings:
   targetDevice: 2
   useOnDemandResources: 0
   accelerometerFrequency: 60
-  companyName: Gangster Wars
+  companyName: OHM interactive
   productName: Gangster Wars
   defaultCursor: {fileID: 0}
   cursorHotspot: {x: 0, y: 0}
@@ -167,12 +167,13 @@ PlayerSettings:
   androidMaxAspectRatio: 2.1
   androidMinAspectRatio: 1
   applicationIdentifier:
-    Android: com.GangsterWars.GangsterWars
+    Android: com.ohminteractive.gangsterwars
     Standalone: com.Company.ProductName
+    iPhone: com.ohminteractive.gangsterwars
   buildNumber:
     Standalone: 0
     VisionOS: 0
-    iPhone: 0
+    iPhone: 1
     tvOS: 0
   overrideDefaultApplicationIdentifier: 1
   AndroidBundleVersionCode: 1
@@ -261,18 +262,18 @@ PlayerSettings:
   templateDefaultScene: Assets/Scenes/SampleScene.unity
   useCustomMainManifest: 0
   useCustomLauncherManifest: 0
-  useCustomMainGradleTemplate: 0
+  useCustomMainGradleTemplate: 1
   useCustomLauncherGradleManifest: 0
   useCustomBaseGradleTemplate: 0
-  useCustomGradlePropertiesTemplate: 0
-  useCustomGradleSettingsTemplate: 0
+  useCustomGradlePropertiesTemplate: 1
+  useCustomGradleSettingsTemplate: 1
   useCustomProguardFile: 0
-  AndroidTargetArchitectures: 1
+  AndroidTargetArchitectures: 2
   AndroidAllowedArchitectures: -1
   AndroidSplashScreenScale: 0
   androidSplashScreen: {fileID: 0}
-  AndroidKeystoreName: '{inproject}: '
-  AndroidKeyaliasName: 
+  AndroidKeystoreName: '{inproject}: Keystore/user.keystore'
+  AndroidKeyaliasName: key
   AndroidEnableArmv9SecurityFeatures: 0
   AndroidEnableArm64MTE: 0
   AndroidBuildApkPerCpuArchitecture: 0
@@ -284,7 +285,7 @@ PlayerSettings:
   AndroidEnableTango: 0
   androidEnableBanner: 1
   androidUseLowAccuracyLocation: 0
-  androidUseCustomKeystore: 0
+  androidUseCustomKeystore: 1
   m_AndroidBanners:
   - width: 320
     height: 180
@@ -296,11 +297,20 @@ PlayerSettings:
   AndroidAppBundleSizeToValidate: 150
   AndroidReportGooglePlayAppDependencies: 1
   androidSymbolsSizeThreshold: 800
-  m_BuildTargetIcons: []
+  m_BuildTargetIcons:
+  - m_BuildTarget: 
+    m_Icons:
+    - serializedVersion: 2
+      m_Icon: {fileID: 2800000, guid: 840dc3374b5df41f6bbabe1b3d9ac70c, type: 3}
+      m_Width: 128
+      m_Height: 128
+      m_Kind: 0
   m_BuildTargetPlatformIcons:
   - m_BuildTarget: Android
     m_Icons:
-    - m_Textures: []
+    - m_Textures:
+      - {fileID: 2800000, guid: 840dc3374b5df41f6bbabe1b3d9ac70c, type: 3}
+      - {fileID: 2800000, guid: 840dc3374b5df41f6bbabe1b3d9ac70c, type: 3}
       m_Width: 432
       m_Height: 432
       m_Kind: 2
@@ -330,7 +340,8 @@ PlayerSettings:
       m_Height: 81
       m_Kind: 2
       m_SubKind: 
-    - m_Textures: []
+    - m_Textures:
+      - {fileID: 2800000, guid: 840dc3374b5df41f6bbabe1b3d9ac70c, type: 3}
       m_Width: 192
       m_Height: 192
       m_Kind: 1
@@ -360,7 +371,8 @@ PlayerSettings:
       m_Height: 36
       m_Kind: 1
       m_SubKind: 
-    - m_Textures: []
+    - m_Textures:
+      - {fileID: 2800000, guid: 840dc3374b5df41f6bbabe1b3d9ac70c, type: 3}
       m_Width: 192
       m_Height: 192
       m_Kind: 0
@@ -562,6 +574,9 @@ PlayerSettings:
   - serializedVersion: 3
     m_BuildTarget: Android
     m_Formats: 01000000
+  - serializedVersion: 3
+    m_BuildTarget: iOS
+    m_Formats: 03000000
   playModeTestRunnerEnabled: 0
   runPlayModeTestAsEditModeTest: 0
   actionOnDotNetUnhandledException: 1
@@ -828,7 +843,7 @@ PlayerSettings:
   webWasm2023: 0
   webEnableSubmoduleStrippingCompatibility: 0
   scriptingDefineSymbols:
-    Android: UNITY_MCP_READY;UNITY_MCP_DEPS_6
+    Android: MODULE_LEVELPLAY;LEVELPLAY_DEPENDENCIES_INSTALLED;LEVELPLAY_EDM_INSTALLED;UNITY_MCP_READY;UNITY_MCP_DEPS_6
     EmbeddedLinux: UNITY_MCP_READY;UNITY_MCP_DEPS_6
     GameCoreScarlett: UNITY_MCP_READY;UNITY_MCP_DEPS_6
     GameCoreXboxOne: UNITY_MCP_READY;UNITY_MCP_DEPS_6
@@ -845,7 +860,7 @@ PlayerSettings:
     WebGL: UNITY_MCP_READY;UNITY_MCP_DEPS_6
     Windows Store Apps: UNITY_MCP_READY;UNITY_MCP_DEPS_6
     XboxOne: UNITY_MCP_READY;UNITY_MCP_DEPS_6
-    iPhone: UNITY_MCP_READY;UNITY_MCP_DEPS_6
+    iPhone: MODULE_LEVELPLAY;LEVELPLAY_DEPENDENCIES_INSTALLED;LEVELPLAY_EDM_INSTALLED;UNITY_MCP_READY;UNITY_MCP_DEPS_6
     tvOS: UNITY_MCP_READY;UNITY_MCP_DEPS_6
   additionalCompilerArguments: {}
   platformArchitecture: {}
