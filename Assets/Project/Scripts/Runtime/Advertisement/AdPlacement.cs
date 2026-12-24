@@ -5,5 +5,6 @@ namespace SBabchuk.Runtime.Advertisement
         None = 0,
         StoreCoins = 1,
         LevelEnd = 2,
+        LossCoins = 3,
     }
 }

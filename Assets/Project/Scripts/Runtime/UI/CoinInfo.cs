@@ -1,4 +1,5 @@
 using SBabchuk.Runtime.Services.Contracts;
+using UnityEngine;
 using Zenject;
 
 namespace SBabchuk.Runtime.UI
@@ -31,7 +32,7 @@ namespace SBabchuk.Runtime.UI
 
         private void OnCoinsChanged(int delta)
         {
-            if (delta > 0)
+            if (delta > 0 && Time.timeScale > 0f)
                 AnimateTo(_balance.Coins);
             else
                 SetImmediate(_balance.Coins);

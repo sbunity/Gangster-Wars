@@ -45,10 +45,27 @@ namespace SBabchuk.Runtime.UI
         protected void AnimateTo(int value, float delay = 0f)
         {
             _countTween?.Kill();
-            _countTween = DOTween.To(() => _displayed, SetDisplayed, value, _countUpDuration)
+            _countTween = CountTo(value)
                 .SetDelay(delay)
-                .SetEase(Ease.OutQuad)
                 .SetUpdate(IgnoreTimeScale)
+                .OnComplete(() =>
+                {
+                    SetDisplayed(value);
+                    PlayCollectFeedback();
+                });
+        }
+
+        protected void AnimateThrough(int peak, int value, float delay, float holdDuration, TweenCallback onHoldEnded)
+        {
+            _countTween?.Kill();
+            _countTween = DOTween.Sequence()
+                .SetUpdate(IgnoreTimeScale)
+                .AppendInterval(delay)
+                .Append(CountTo(peak))
+                .AppendCallback(() => _countPulse.Play(IgnoreTimeScale))
+                .AppendInterval(holdDuration)
+                .AppendCallback(onHoldEnded)
+                .Append(CountTo(value))
                 .OnComplete(() =>
                 {
                     SetDisplayed(value);
@@ -69,6 +86,9 @@ namespace SBabchuk.Runtime.UI
         }
 
         protected virtual string Format(int value) => value.ToString();
+
+        private Tween CountTo(int value)
+            => DOTween.To(() => _displayed, SetDisplayed, value, _countUpDuration).SetEase(Ease.OutQuad);
 
         private void SetDisplayed(int value)
         {

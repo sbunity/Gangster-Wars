@@ -4,6 +4,12 @@ namespace SBabchuk.Runtime.Services.Contracts
     {
         int Earned { get; }
 
+        int Payout { get; }
+
+        int PayoutPercent { get; }
+
         void Earn(int amount);
+
+        void PayOutRest();
     }
 }

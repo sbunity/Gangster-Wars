@@ -48,6 +48,9 @@ namespace SBabchuk.Runtime.UI
         private bool _isChoiceMade;
         private readonly List<(Button Button, UnityAction Listener)> _choices = new();
 
+        protected ILevelEndInterstitialService Interstitial => _interstitial;
+        protected LevelCoinsRewardView CoinsReward => _coinsReward;
+
         [Inject]
         public void Construct(ISceneTransitionService sceneTransitionService, IAudioService audioService, IMusicService musicService, IVibrationService vibrationService, ILevelEndInterstitialService interstitial, SignalBus signalBus)
         {
@@ -85,7 +88,7 @@ namespace SBabchuk.Runtime.UI
             _musicService?.Stop();
             _audioService?.Play(_showSound);
             _vibrationService?.Vibrate(_showVibration);
-            _interstitial.ScheduleAfter(presentation);
+            ScheduleInterstitial(presentation);
         }
 
         public void Hide()
@@ -95,6 +98,8 @@ namespace SBabchuk.Runtime.UI
         }
 
         protected virtual void OnShow() { }
+
+        protected virtual void ScheduleInterstitial(UniTask presentation) => _interstitial.ScheduleAfter(presentation);
 
         protected void AddChoice(Button button, LevelResultAction resultAction, Action action)
         {

@@ -286,6 +286,7 @@ namespace SBabchuk.Runtime
         Gangster = 10,
         GangsterUpgrade = 11,
         Skin = 12,
+        LevelLose = 13,
     }
 
     public enum ConsumableType

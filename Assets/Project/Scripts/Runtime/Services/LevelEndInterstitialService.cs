@@ -33,12 +33,11 @@ namespace SBabchuk.Runtime.Services
 
         public void ScheduleAfter(UniTask presentation)
         {
-            if (_state != State.Idle || _isFirstLevel || !_adsService.IsForcedAdEnabled())
-                return;
-
-            _state = State.Scheduled;
-            CountdownAsync(presentation, _lifetime.Token).Forget();
+            if (TrySchedule())
+                CountdownAsync(presentation, _lifetime.Token).Forget();
         }
+
+        public void ScheduleOnChoice() => TrySchedule();
 
         public void RunAfterAd(Action action)
         {
@@ -57,12 +56,27 @@ namespace SBabchuk.Runtime.Services
             }
         }
 
+        public void Cancel()
+        {
+            if (_state == State.Scheduled)
+                _state = State.Finished;
+        }
+
         public void Dispose()
         {
             _state = State.Finished;
             _pendingAction = null;
             _lifetime.Cancel();
             _lifetime.Dispose();
+        }
+
+        private bool TrySchedule()
+        {
+            if (_state != State.Idle || _isFirstLevel || !_adsService.IsForcedAdEnabled())
+                return false;
+
+            _state = State.Scheduled;
+            return true;
         }
 
         private async UniTaskVoid CountdownAsync(UniTask presentation, CancellationToken cancellationToken)

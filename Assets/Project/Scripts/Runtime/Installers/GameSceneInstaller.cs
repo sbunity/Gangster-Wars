@@ -33,6 +33,7 @@ namespace SBabchuk.Runtime.Installers
         [SerializeField] private TutorialOverlayView _tutorialView;
         [SerializeField] private UIIntroView _uiIntro;
         [SerializeField] private DistrictDatabase _districts;
+        [SerializeField, Range(0, 100)] private int _lossRewardPercent = 10;
 
         public override void InstallBindings()
         {
@@ -112,9 +113,10 @@ namespace SBabchuk.Runtime.Installers
 
         private void BindLevelCoins()
         {
-            Container.BindInterfacesTo<LevelCoinsService>().AsSingle();
+            Container.BindInterfacesTo<LevelCoinsService>().AsSingle().WithArguments(_lossRewardPercent);
             Container.Bind<ICombatService>().To<CombatService>().AsSingle();
             Container.Bind<IWaveSkipRewardService>().To<WaveSkipRewardService>().AsSingle();
+            Container.Bind<ILossCoinsOfferService>().To<LossCoinsOfferService>().AsSingle();
         }
 
         private void BindLevelBackground()
