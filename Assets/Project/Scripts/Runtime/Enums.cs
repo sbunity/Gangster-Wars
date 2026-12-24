@@ -256,4 +256,76 @@ namespace SBabchuk.Runtime
         Coins = 3,
     }
 
+    public enum LevelEntryPoint
+    {
+        FirstLaunch = 0,
+        LevelSelect = 1,
+        NextLevel = 2,
+        Restart = 3,
+    }
+
+    public enum LevelResultAction
+    {
+        Menu = 0,
+        NextLevel = 1,
+        Restart = 2,
+    }
+
+    public enum CoinTransaction
+    {
+        None = 0,
+        LevelWin = 1,
+        RewardedAd = 2,
+        IAP = 3,
+        Weapon = 4,
+        WeaponUpgrade = 5,
+        Ammo = 6,
+        Grenade = 7,
+        Barricade = 8,
+        BarricadeUpgrade = 9,
+        Gangster = 10,
+        GangsterUpgrade = 11,
+        Skin = 12,
+    }
+
+    public enum ConsumableType
+    {
+        Ammo = 0,
+        Grenade = 1,
+    }
+
+    public enum CarSkinUnlockSource
+    {
+        Coins = 0,
+        IAP = 1,
+    }
+
+    public enum GameSetting
+    {
+        Music = 0,
+        Sound = 1,
+        Vibration = 2,
+    }
+
+    public enum ConsentType
+    {
+        ATT = 0,
+        UMP = 1,
+    }
+
+    public enum ConsentAnswer
+    {
+        Granted = 0,
+        Denied = 1,
+        Restricted = 2,
+    }
+
+    public enum GameScreen
+    {
+        Loading = 0,
+        Hub = 1,
+        Garage = 2,
+        LevelSelect = 3,
+        Battle = 4,
+    }
 }

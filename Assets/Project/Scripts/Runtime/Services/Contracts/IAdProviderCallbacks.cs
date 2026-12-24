@@ -10,6 +10,7 @@ namespace SBabchuk.Runtime.Services.Contracts
         void OnProviderAdLoaded(string providerName, AdType advertisingType);
         void OnProviderAdDisplayed(string providerName, AdType advertisingType);
         void OnProviderAdClosed(string providerName, AdType advertisingType);
+        void OnProviderRevenueReceived(AdRevenue revenue);
         void ExecuteInterstitialCallback(bool result);
         void ExecuteRewardVideoCallback(bool result);
     }

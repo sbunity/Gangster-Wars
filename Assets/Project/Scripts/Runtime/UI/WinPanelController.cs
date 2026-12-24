@@ -32,8 +32,8 @@ namespace SBabchuk.Runtime.UI
 
         private void Awake()
         {
-            AddChoice(_continueButton, ReturnToMainMenu);
-            AddChoice(_nextLevelButton, StartNextLevel);
+            AddChoice(_continueButton, LevelResultAction.Menu, ReturnToMainMenu);
+            AddChoice(_nextLevelButton, LevelResultAction.NextLevel, StartNextLevel);
         }
 
         protected override void OnShow()
@@ -50,7 +50,7 @@ namespace SBabchuk.Runtime.UI
                 return;
 
             _progressService.SetCurrentLevel(_nextLevelId);
-            TransitionTo(Scene.GameScene);
+            EnterLevel(LevelEntryPoint.NextLevel);
         }
 
         private void UpdateNextLevelButton()

@@ -76,6 +76,9 @@ namespace SBabchuk.Runtime.Progress
         [SerializeField] private IAPSave _iap = new();
         public IAPSave IAP { get => _iap; set => _iap = value; }
 
+        [SerializeField] private AnalyticsSave _analytics = new();
+        public AnalyticsSave Analytics { get => _analytics; set => _analytics = value; }
+
         public WeaponShortInfo GetWeaponShortInfo(int id)
             => Find(_weapons, entry => entry.Id == id);
 

@@ -1,6 +1,7 @@
 using SBabchuk.Runtime.Architecture;
 using SBabchuk.Runtime.Progress;
 using SBabchuk.Runtime.Services.Contracts;
+using SBabchuk.Runtime.Services.Models;
 using UnityEngine;
 using Zenject;
 
@@ -31,7 +32,7 @@ namespace SBabchuk.Runtime.Services
         public int SelectedGrenadeId => Progress.SelectedGrenadeId;
         public int SelectedDefenceId => Progress.SelectedDefenceId;
 
-        public void AddCoins(int value)
+        public void AddCoins(int value, CoinTransaction transaction)
         {
             var previousCoins = Progress.Coin;
             Progress.Coin += value;
@@ -39,7 +40,7 @@ namespace SBabchuk.Runtime.Services
                 Progress.Coin = 0;
 
             SaveProgress();
-            _signalBus.Fire(new CoinsChangedSignal(Progress.Coin, Progress.Coin - previousCoins));
+            _signalBus.Fire(new CoinsChangedSignal(Progress.Coin, Progress.Coin - previousCoins, transaction));
         }
 
         public bool CanBuy(int price)
@@ -106,10 +107,14 @@ namespace SBabchuk.Runtime.Services
             if (levelShortInfo == null)
                 return;
 
+            var stars = CalculateStars(barricadeHealthPercent);
+            var isFirstCompletion = levelShortInfo.IsCompleted != mySwitch.On;
+
             levelShortInfo.IsCompleted = mySwitch.On;
-            levelShortInfo.Stars = Mathf.Max(levelShortInfo.Stars, CalculateStars(barricadeHealthPercent));
+            levelShortInfo.Stars = Mathf.Max(levelShortInfo.Stars, stars);
             RefreshChapterCompletion(levelShortInfo.ChapterId);
             SaveProgress();
+            _signalBus.Fire(new LevelCompletedSignal(Progress.LevelId, stars, isFirstCompletion));
         }
 
         public WeaponShortInfo GetWeaponShortInfo(int id) 
@@ -159,7 +164,8 @@ namespace SBabchuk.Runtime.Services
                 return;
 
             weaponShortInfo.IsBuy = mySwitch.On;
-            AddCoins(-weapon.Price);
+            AddCoins(-weapon.Price, CoinTransaction.Weapon);
+            _signalBus.Fire(new StoreItemPurchasedSignal(StoreItem.Weapon(id), weapon.Price));
             FireProgressChanged();
         }
 
@@ -187,7 +193,7 @@ namespace SBabchuk.Runtime.Services
             weaponShortInfo.AmmoCount += weapon.Magazine;
 
             if (!isFree)
-                AddCoins(-weapon.PriceMagazine);
+                PayForConsumable(ConsumableType.Ammo, id, weapon.Magazine, weapon.PriceMagazine);
             else
                 SaveProgress();
 
@@ -205,7 +211,8 @@ namespace SBabchuk.Runtime.Services
                 return;
 
             weaponShortInfo.UpgradeId++;
-            AddCoins(-price);
+            AddCoins(-price, CoinTransaction.WeaponUpgrade);
+            _signalBus.Fire(new StoreItemUpgradedSignal(StoreItem.Weapon(id), weaponShortInfo.UpgradeId, price));
 
             FireProgressChanged();
         }
@@ -226,7 +233,7 @@ namespace SBabchuk.Runtime.Services
             grenadeShortInfo.Count++;
 
             if (!isFree)
-                AddCoins(-grenade.Price);
+                PayForConsumable(ConsumableType.Grenade, id, 1, grenade.Price);
             else
                 SaveProgress();
 
@@ -283,7 +290,8 @@ namespace SBabchuk.Runtime.Services
                 return;
 
             defenceShortInfo.IsBuy = mySwitch.On;
-            AddCoins(-defence.Price);
+            AddCoins(-defence.Price, CoinTransaction.Barricade);
+            _signalBus.Fire(new StoreItemPurchasedSignal(StoreItem.Defence(id), defence.Price));
             FireProgressChanged();
         }
 
@@ -300,9 +308,14 @@ namespace SBabchuk.Runtime.Services
 
         public void SelectDefence(int id)
         {
+            var isChanged = Progress.SelectedDefenceId != id;
+
             Progress.SelectedDefenceId = id;
             SaveProgress();
             FireProgressChanged();
+
+            if (isChanged)
+                _signalBus.Fire(new BarricadeSelectedSignal(id));
         }
 
         public void BuyDefenceUpgrade(int id)
@@ -315,7 +328,8 @@ namespace SBabchuk.Runtime.Services
                 return;
 
             defenceShortInfo.UpgradeId++;
-            AddCoins(-price);
+            AddCoins(-price, CoinTransaction.BarricadeUpgrade);
+            _signalBus.Fire(new StoreItemUpgradedSignal(StoreItem.Defence(id), defenceShortInfo.UpgradeId, price));
 
             FireProgressChanged();
         }
@@ -331,7 +345,8 @@ namespace SBabchuk.Runtime.Services
                 return;
 
             personageShortInfo.IsBuy = mySwitch.On;
-            AddCoins(-personage.Price);
+            AddCoins(-personage.Price, CoinTransaction.Gangster);
+            _signalBus.Fire(new StoreItemPurchasedSignal(StoreItem.Personage(id), personage.Price));
             FireProgressChanged();
         }
 
@@ -356,9 +371,16 @@ namespace SBabchuk.Runtime.Services
                 return;
 
             personageShortInfo.UpgradeId++;
-            AddCoins(-price);
+            AddCoins(-price, CoinTransaction.GangsterUpgrade);
+            _signalBus.Fire(new StoreItemUpgradedSignal(StoreItem.Personage(id), personageShortInfo.UpgradeId, price));
 
             FireProgressChanged();
+        }
+
+        private void PayForConsumable(ConsumableType type, int id, int amount, int price)
+        {
+            AddCoins(-price, type == ConsumableType.Ammo ? CoinTransaction.Ammo : CoinTransaction.Grenade);
+            _signalBus.Fire(new ConsumablePurchasedSignal(type, id, amount, price));
         }
 
         private void SaveProgress()

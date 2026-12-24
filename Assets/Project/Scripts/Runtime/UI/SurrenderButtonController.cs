@@ -36,7 +36,7 @@ namespace SBabchuk.Runtime.UI
                 return;
 
             _settingsPopup?.Close();
-            _levelFlowService.Finish(Panels.Lose);
+            _levelFlowService.Surrender();
         }
     }
 }

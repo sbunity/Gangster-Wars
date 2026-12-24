@@ -49,8 +49,9 @@ namespace SBabchuk.Runtime.Services
 
             Progress.OwnedCarSkinIds.Add(id);
             Progress.SelectedCarSkinId = id;
-            _progressService.AddCoins(-Database.GetSkin(id).Price);
+            _progressService.AddCoins(-Database.GetSkin(id).Price, CoinTransaction.Skin);
             FireSkinChanged();
+            _signalBus.Fire(new CarSkinUnlockedSignal(id, CarSkinUnlockSource.Coins));
             return true;
         }
 
@@ -63,6 +64,7 @@ namespace SBabchuk.Runtime.Services
             Progress.SelectedCarSkinId = id;
             _repository.Save();
             FireSkinChanged();
+            _signalBus.Fire(new CarSkinUnlockedSignal(id, CarSkinUnlockSource.IAP));
         }
 
         public bool TrySelect(int id)
@@ -73,6 +75,7 @@ namespace SBabchuk.Runtime.Services
             Progress.SelectedCarSkinId = id;
             _repository.Save();
             FireSkinChanged();
+            _signalBus.Fire(new CarSkinSelectedSignal(id));
             return true;
         }
 

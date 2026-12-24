@@ -10,6 +10,7 @@ namespace SBabchuk.Runtime.Gameplay.Characters
         private const WeaponsName DefaultWeapon = WeaponsName.Weapon_1;
 
         private readonly ILeaderWeaponSelectionService _weaponSelection;
+        private readonly SignalBus _signalBus;
         private readonly SignalSubscriptions _signals;
 
         public DefaultWeaponFallbackService(
@@ -17,6 +18,7 @@ namespace SBabchuk.Runtime.Gameplay.Characters
             SignalBus signalBus)
         {
             _weaponSelection = weaponSelection;
+            _signalBus = signalBus;
             _signals = new SignalSubscriptions(signalBus)
                 .Add<WeaponAmmoChangedSignal>(OnWeaponAmmoChanged);
         }
@@ -40,6 +42,7 @@ namespace SBabchuk.Runtime.Gameplay.Characters
                 return;
 
             _weaponSelection.SelectWeapon(DefaultWeapon);
+            _signalBus.Fire(new WeaponAmmoDepletedSignal(signal.Weapon));
         }
     }
 }

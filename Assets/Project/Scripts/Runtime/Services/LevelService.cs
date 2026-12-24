@@ -22,9 +22,18 @@ namespace SBabchuk.Runtime.Services
         {
             IsFinished = false;
             LastPanel = Panels.None;
+
+            if (level != null)
+                _signalBus.Fire(new LevelStartedSignal(level.Id));
         }
 
         public void Finish(Panels panel)
+            => Finish(panel, false);
+
+        public void Surrender()
+            => Finish(Panels.Lose, true);
+
+        private void Finish(Panels panel, bool isSurrender)
         {
             if (IsFinished)
                 return;
@@ -32,7 +41,7 @@ namespace SBabchuk.Runtime.Services
             IsFinished = true;
             LastPanel = panel;
             Finished?.Invoke(panel);
-            _signalBus.Fire(new GameFinishedSignal(panel));
+            _signalBus.Fire(new GameFinishedSignal(panel, isSurrender));
         }
     }
 }

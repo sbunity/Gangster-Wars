@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using SBabchuk.Runtime.Advertisement;
+using SBabchuk.Runtime.Analytics;
 using SBabchuk.Runtime.Audio;
 using SBabchuk.Runtime.Bootstrap;
 using SBabchuk.Runtime.Purchasing;
@@ -41,10 +42,12 @@ namespace SBabchuk.Runtime.Installers
         {
             Container.Bind<IBootstrapStep>().To<LegacySaveFilesCleanup>().AsSingle();
             Container.Bind<IBootstrapStep>().To<PlayerProgressLoadStep>().AsSingle();
+            Container.Bind<IBootstrapStep>().To<AnalyticsSessionStep>().AsSingle();
             Container.Bind<IBootstrapStep>().To<StartupMusicStep>().AsSingle()
                 .WithArgumentsExplicit(new List<TypeValuePair> { InjectUtil.CreateTypePair(_startupMusic) });
             Container.Bind<IBootstrapStep>().To<ATTConsentStep>().AsSingle().WithArguments(_attSettings);
             Container.Bind<IBootstrapStep>().To<UMPConsentStep>().AsSingle().WithArguments(_umpSettings);
+            Container.Bind<IBootstrapStep>().To<AnalyticsInitializeStep>().AsSingle();
             Container.Bind<IBootstrapStep>().To<AdsInitializeStep>().AsSingle().WithArguments(_adsSettings);
             Container.Bind<IBootstrapStep>().To<IAPInitializeStep>().AsSingle().WithArguments(_iapSettings);
         }

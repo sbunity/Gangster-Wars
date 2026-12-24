@@ -72,6 +72,8 @@ namespace SBabchuk.Runtime.Services
             if (_active == null || !_active.TryConsume())
                 return false;
 
+            _signalBus.Fire(new WeaponFiredSignal(_active.Weapon));
+
             if (_active.Weapon != WeaponsName.Weapon_1)
                 _progressService.SetWeaponAmmo(_active.Weapon, -1);
 

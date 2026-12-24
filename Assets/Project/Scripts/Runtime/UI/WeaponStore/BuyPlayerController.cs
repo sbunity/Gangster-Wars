@@ -30,6 +30,7 @@ namespace SBabchuk.Runtime.UI.WeaponStore
 
         private Collider2D _coll;
         private IPlayerProgressService _progressService;
+        private SignalBus _signalBus;
         private SignalSubscriptions _signals;
         private WorldTapDetector _tap;
 
@@ -37,6 +38,7 @@ namespace SBabchuk.Runtime.UI.WeaponStore
         public void Construct(IPlayerProgressService progressService, SignalBus signalBus)
         {
             _progressService = progressService;
+            _signalBus = signalBus;
             _signals = new SignalSubscriptions(signalBus)
                 .Add<ProgressUpgradedSignal>(OnProgressUpgraded)
                 .Add<UIPanelReplaceSignal>(Replace);
@@ -87,6 +89,7 @@ namespace SBabchuk.Runtime.UI.WeaponStore
             if (_coll)
                 _coll.enabled = false;
             _panel.Show(_panel);
+            _signalBus.Fire(new GangsterPanelOpenedSignal(_personage));
         }
 
         private void Replace(UIPanelReplaceSignal signal)

@@ -227,9 +227,20 @@ namespace SBabchuk.Runtime.Advertisement
 
         private void RegisterInterstitialEvents(InterstitialAd ad)
         {
+            ad.OnAdFullScreenContentFailed += HandleInterstitialFailedToShow;
             ad.OnAdFullScreenContentOpened += HandleInterstitialOpened;
             ad.OnAdFullScreenContentClosed += HandleInterstitialClosed;
             ad.OnAdClicked += HandleInterstitialClicked;
+        }
+
+        private void HandleInterstitialFailedToShow(AdError error)
+        {
+            _callbacks.CallEventInMainThread(() =>
+            {
+                _callbacks.ExecuteInterstitialCallback(false);
+
+                HandleAdLoadFailure(AdType.Interstitial, error.GetMessage(), ref _interstitialRetryAttempt, RequestInterstitial);
+            });
         }
 
         private void HandleInterstitialOpened()
@@ -321,7 +332,6 @@ namespace SBabchuk.Runtime.Advertisement
                     _logger.Log("[AdsManager]: Rewarded video completed");
 
                     _adsService.ResetInterstitialDelayTime();
-                    RequestRewardedVideo();
                 });
             });
         }
@@ -363,6 +373,8 @@ namespace SBabchuk.Runtime.Advertisement
                 _logger.Log("[AdsManager]: Rewarded video closed");
 
                 _callbacks.OnProviderAdClosed(ProviderName, AdType.RewardedVideo);
+
+                RequestRewardedVideo();
             });
         }
 

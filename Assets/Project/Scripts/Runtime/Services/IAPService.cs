@@ -32,7 +32,15 @@ namespace SBabchuk.Runtime.Services
 
         public bool IsInitialized { get; private set; }
 
+#if MODULE_IAP
+        public bool IsTestStore => Application.isEditor || (_settings != null && _settings.UseFakeStore);
+#else
+        public bool IsTestStore => true;
+#endif
+
         public event Action Initialized;
+        public event Action<ProductKeyType> PurchaseStarted;
+        public event Action RestoreStarted;
         public event Action<ProductKeyType> PurchaseCompleted;
         public event Action<ProductKeyType> PurchaseRestored;
         public event Action<ProductKeyType, PurchaseFailureReason> PurchaseFailed;
@@ -55,6 +63,7 @@ namespace SBabchuk.Runtime.Services
         {
             if (!IsInitialized) return;
 
+            RestoreStarted?.Invoke();
             _wrapper.RestorePurchases();
         }
 
@@ -74,6 +83,7 @@ namespace SBabchuk.Runtime.Services
                 return;
             }
 
+            PurchaseStarted?.Invoke(productKeyType);
             _wrapper.BuyProduct(productKeyType);
         }
 

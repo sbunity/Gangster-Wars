@@ -11,12 +11,12 @@ namespace SBabchuk.Runtime.UI
 
         private void Awake()
         {
-            AddChoice(_continueButton, ReturnToMainMenu);
-            AddChoice(_restartButton, RestartLevel);
+            AddChoice(_continueButton, LevelResultAction.Menu, ReturnToMainMenu);
+            AddChoice(_restartButton, LevelResultAction.Restart, RestartLevel);
         }
 
         public void ReturnToMainMenu() => TransitionTo(Scene.MainScene);
 
-        public void RestartLevel() => TransitionTo(Scene.GameScene);
+        public void RestartLevel() => EnterLevel(LevelEntryPoint.Restart);
     }
 }

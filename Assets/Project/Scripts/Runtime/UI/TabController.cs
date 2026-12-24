@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Serialization;
@@ -16,6 +17,8 @@ namespace SBabchuk.Runtime.UI
         private GameObject _window;
 
         private int _id;
+
+        public event Action Selected;
 
         public bool IsActive => _active;
 
@@ -37,6 +40,15 @@ namespace SBabchuk.Runtime.UI
         }
 
         public void SetFocus()
+        {
+            var wasActive = _active;
+            Focus();
+
+            if (!wasActive)
+                Selected?.Invoke();
+        }
+
+        public void Focus()
         {
             var parent = transform.parent;
             var tabs = parent != null ? parent.GetComponentsInChildren<TabController>(true) : new[]

@@ -20,16 +20,26 @@ namespace SBabchuk.Runtime.Services
 
         public void SetMusicEnabled(bool value)
         {
+            var isChanged = IsMusicEnabled != value;
+
             _repository.Progress.Music = value ? mySwitch.On : mySwitch.Off;
             _repository.Save();
             Apply();
+
+            if (isChanged)
+                _signalBus.Fire(new SettingChangedSignal(GameSetting.Music, value));
         }
 
         public void SetSoundEnabled(bool value)
         {
+            var isChanged = IsSoundEnabled != value;
+
             _repository.Progress.Sound = value ? mySwitch.On : mySwitch.Off;
             _repository.Save();
             Apply();
+
+            if (isChanged)
+                _signalBus.Fire(new SettingChangedSignal(GameSetting.Sound, value));
         }
 
         public void Apply()

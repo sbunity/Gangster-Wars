@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using Cysharp.Threading.Tasks;
+using SBabchuk.Runtime.Architecture;
 using SBabchuk.Runtime.Services.Contracts;
 using UnityEngine;
 using UnityEngine.UI;
@@ -34,6 +35,7 @@ namespace SBabchuk.Runtime.UI
         private ILevelProgressionService _progression;
         private ISceneTransitionService _sceneTransitionService;
         private ISceneIntro _sceneIntro;
+        private SignalBus _signalBus;
         private bool _isUnlocked;
 
         public int LevelId => _levelId;
@@ -44,13 +46,15 @@ namespace SBabchuk.Runtime.UI
             IPlayerProgressService progressService,
             ILevelProgressionService progression,
             ISceneTransitionService sceneTransitionService,
-            ISceneIntro sceneIntro)
+            ISceneIntro sceneIntro,
+            SignalBus signalBus)
         {
             _assetProvider = assetProvider;
             _progressService = progressService;
             _progression = progression;
             _sceneTransitionService = sceneTransitionService;
             _sceneIntro = sceneIntro;
+            _signalBus = signalBus;
         }
 
         public void Init(int levelId)
@@ -93,9 +97,13 @@ namespace SBabchuk.Runtime.UI
         public void StartLevel()
         {
             if (!_isUnlocked)
+            {
+                _signalBus.Fire(new LockedLevelSelectedSignal(LevelId));
                 return;
+            }
 
             _progressService.SetCurrentLevel(LevelId);
+            _signalBus.Fire(new LevelRequestedSignal(LevelEntryPoint.LevelSelect));
             _sceneTransitionService.TransitionToAsync(Scene.GameScene).Forget();
         }
     }

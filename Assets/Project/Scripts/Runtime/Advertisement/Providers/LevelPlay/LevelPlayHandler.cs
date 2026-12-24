@@ -14,6 +14,11 @@ namespace SBabchuk.Runtime.Advertisement
     [UnityEngine.Scripting.Preserve]
     public sealed class LevelPlayHandler : AdProviderHandler
     {
+        private const string RevenuePlatform = "ironSource";
+        private const string RevenueCurrency = "USD";
+        private const string RewardedAdFormat = "rewarded";
+        private const string BannerAdFormat = "banner";
+
         private readonly IConsentData _consentData;
 
         public LevelPlayHandler(IAdsService adsService, IAdProviderCallbacks callbacks, IServiceLogger logger, IConsentData consentData)
@@ -42,6 +47,7 @@ namespace SBabchuk.Runtime.Advertisement
 
             LevelPlay.OnInitSuccess += OnInitSucces;
             LevelPlay.OnInitFailed += OnInitFailed;
+            LevelPlay.OnImpressionDataReady += OnImpressionDataReady;
 
             LevelPlay.SetConsent(_consentData.IsConsentGiven);
 
@@ -58,6 +64,29 @@ namespace SBabchuk.Runtime.Advertisement
             Debug.LogError($"[AdsManager]: LevelPlay failed to initialized! Error: #{error.ErrorCode} {error.ErrorMessage}");
 
             _loadingTask?.TrySetResult(false);
+        }
+
+        private void OnImpressionDataReady(LevelPlayImpressionData impressionData)
+        {
+            if (impressionData == null)
+                return;
+
+            _callbacks.CallEventInMainThread(() => _callbacks.OnProviderRevenueReceived(new AdRevenue(
+                RevenuePlatform,
+                impressionData.AdNetwork,
+                GetAdType(impressionData.AdFormat),
+                impressionData.MediationAdUnitName,
+                impressionData.Revenue ?? 0d,
+                RevenueCurrency)));
+        }
+
+        private static AdType GetAdType(string adFormat)
+        {
+            var format = adFormat?.ToLowerInvariant() ?? string.Empty;
+            if (format.Contains(RewardedAdFormat))
+                return AdType.RewardedVideo;
+
+            return format.Contains(BannerAdFormat) ? AdType.Banner : AdType.Interstitial;
         }
 
         private void OnInitSucces(LevelPlayConfiguration configuration)
@@ -87,6 +116,8 @@ namespace SBabchuk.Runtime.Advertisement
 
             _rewardedVideoAd = new LevelPlayRewardedAd(GetRewardedVideoID());
 
+            _rewardedVideoAd.OnAdLoaded += RewardedVideoOnAdLoadedEvent;
+            _rewardedVideoAd.OnAdLoadFailed += RewardedVideoOnAdLoadFailedEvent;
             _rewardedVideoAd.OnAdDisplayed += RewardedVideoOnAdOpenedEvent;
             _rewardedVideoAd.OnAdDisplayFailed += RewardedVideoOnAdShowFailedEvent;
             _rewardedVideoAd.OnAdRewarded += RewardedVideoOnAdRewardedEvent;
@@ -114,6 +145,26 @@ namespace SBabchuk.Runtime.Advertisement
             return _rewardedVideoAd != null && _rewardedVideoAd.IsAdReady();
         }
 
+        private void RewardedVideoOnAdLoadedEvent(LevelPlayAdInfo info)
+        {
+            _callbacks.CallEventInMainThread(delegate
+            {
+                _logger.Log("[AdsManager]: Rewarded ad loaded");
+
+                _rewardedRetryAttempt = RetryAttemptDefaultValue;
+
+                _callbacks.OnProviderAdLoaded(ProviderName, AdType.RewardedVideo);
+            });
+        }
+
+        private void RewardedVideoOnAdLoadFailedEvent(LevelPlayAdError error)
+        {
+            _callbacks.CallEventInMainThread(delegate
+            {
+                HandleAdLoadFailure(AdType.RewardedVideo, error.ErrorMessage, ref _rewardedRetryAttempt, () => RequestRewardedVideo());
+            });
+        }
+
         private void RewardedVideoOnAdOpenedEvent(LevelPlayAdInfo adInfo)
         {
             _callbacks.CallEventInMainThread(delegate
@@ -135,6 +186,8 @@ namespace SBabchuk.Runtime.Advertisement
                 _logger.Log("[AdsManager]: RewardedVideoOnAdClosedEvent event received");
 
                 _callbacks.OnProviderAdClosed(ProviderName, AdType.RewardedVideo);
+
+                _adsService.RequestRewardBasedVideo();
             });
         }
 
@@ -147,7 +200,6 @@ namespace SBabchuk.Runtime.Advertisement
                 _logger.Log("[AdsManager]: RewardedVideoOnAdRewardedEvent event received");
 
                 _adsService.ResetInterstitialDelayTime();
-                _adsService.RequestRewardBasedVideo();
             });
         }
 
@@ -216,7 +268,9 @@ namespace SBabchuk.Runtime.Advertisement
         {
             _callbacks.CallEventInMainThread(delegate
             {
-                _logger.Log("[AdsManager]: Interstitial ad failed to load an ad with error: " + error.ErrorMessage);
+                _callbacks.ExecuteInterstitialCallback(false);
+
+                _logger.Log("[AdsManager]: Interstitial ad failed to show with error: " + error.ErrorMessage);
 
                 HandleAdLoadFailure(AdType.Interstitial, error.ErrorMessage, ref _interstitialRetryAttempt, () => RequestInterstitial());
             });
@@ -364,6 +418,8 @@ namespace SBabchuk.Runtime.Advertisement
 
         public void Unload()
         {
+            LevelPlay.OnImpressionDataReady -= OnImpressionDataReady;
+
             if (_interstitialAd != null)
             {
                 _interstitialAd.OnAdLoaded -= InterstitialOnAdLoadedEvent;
@@ -376,6 +432,8 @@ namespace SBabchuk.Runtime.Advertisement
 
             if (_rewardedVideoAd != null)
             {
+                _rewardedVideoAd.OnAdLoaded -= RewardedVideoOnAdLoadedEvent;
+                _rewardedVideoAd.OnAdLoadFailed -= RewardedVideoOnAdLoadFailedEvent;
                 _rewardedVideoAd.OnAdDisplayed -= RewardedVideoOnAdOpenedEvent;
                 _rewardedVideoAd.OnAdDisplayFailed -= RewardedVideoOnAdShowFailedEvent;
                 _rewardedVideoAd.OnAdRewarded -= RewardedVideoOnAdRewardedEvent;

@@ -30922,6 +30922,7 @@ MonoBehaviour:
   _backgroundRoot: {fileID: 74251646}
   _tutorialView: {fileID: 1412311385}
   _uiIntro: {fileID: 1498663775}
+  _districts: {fileID: 11400000, guid: 1cd024f6a5c1aed409efb03d758404d5, type: 2}
 --- !u!114 &1977259311
 MonoBehaviour:
   m_ObjectHideFlags: 0

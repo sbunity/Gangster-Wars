@@ -27,9 +27,9 @@ namespace SBabchuk.Runtime.Gameplay.Levels
                 _enemies.Add(enemy);
         }
 
-        public void RemoveEnemy(int enemyId)
+        public void RemoveEnemy(EnemyControllerBase enemy)
         {
-            _enemies.Remove(_enemies.Find(enemy => enemy != null && enemy.Properties != null && enemy.Properties.Id == enemyId));
+            _enemies.Remove(enemy);
         }
 
         public void AddBonus(BonusController bonus)

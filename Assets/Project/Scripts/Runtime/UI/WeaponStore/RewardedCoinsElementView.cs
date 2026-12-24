@@ -1,3 +1,5 @@
+using SBabchuk.Runtime.Advertisement;
+using SBabchuk.Runtime.Architecture;
 using SBabchuk.Runtime.Services.Contracts;
 using UnityEngine;
 using UnityEngine.UI;
@@ -11,12 +13,14 @@ namespace SBabchuk.Runtime.UI.WeaponStore
         [SerializeField] private Text _amountText;
 
         private IRewardedCoinsService _rewardedCoins;
+        private SignalBus _signalBus;
         private int _shownAmount = -1;
 
         [Inject]
-        public void Construct(IRewardedCoinsService rewardedCoins)
+        public void Construct(IRewardedCoinsService rewardedCoins, SignalBus signalBus)
         {
             _rewardedCoins = rewardedCoins;
+            _signalBus = signalBus;
         }
 
         private void Awake()
@@ -29,7 +33,11 @@ namespace SBabchuk.Runtime.UI.WeaponStore
             _watchButton.onClick.RemoveListener(Watch);
         }
 
-        private void OnEnable() => Refresh();
+        private void OnEnable()
+        {
+            Refresh();
+            ReportOffer();
+        }
 
         private void Update() => Refresh();
 
@@ -49,6 +57,12 @@ namespace SBabchuk.Runtime.UI.WeaponStore
 
             _shownAmount = amount;
             _amountText.text = amount.ToString();
+        }
+
+        private void ReportOffer()
+        {
+            if (_rewardedCoins != null)
+                _signalBus.Fire(new RewardedAdOfferShownSignal(AdPlacement.StoreCoins, _rewardedCoins.CanWatch));
         }
 
         private void Watch() => _rewardedCoins.Watch();

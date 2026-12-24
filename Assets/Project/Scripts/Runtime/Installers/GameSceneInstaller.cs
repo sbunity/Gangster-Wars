@@ -1,3 +1,4 @@
+using SBabchuk.Runtime.Databases.Districts;
 using SBabchuk.Runtime.Factories;
 using SBabchuk.Runtime.Services;
 using SBabchuk.Runtime.Services.Contracts;
@@ -31,6 +32,7 @@ namespace SBabchuk.Runtime.Installers
         [SerializeField] private Transform _backgroundRoot;
         [SerializeField] private TutorialOverlayView _tutorialView;
         [SerializeField] private UIIntroView _uiIntro;
+        [SerializeField] private DistrictDatabase _districts;
 
         public override void InstallBindings()
         {
@@ -50,6 +52,7 @@ namespace SBabchuk.Runtime.Installers
             Container.BindInterfacesTo<LevelEndInterstitialService>().AsSingle();
             BindLevelBackground();
             BindLevelCoins();
+            BindDistricts();
 
             BindInstance(_levelController);
             BindInstance(_barricadeController);
@@ -99,6 +102,12 @@ namespace SBabchuk.Runtime.Installers
                 typeof(BonusTutorialStep),
                 typeof(SwitchWeaponTutorialStep),
             });
+        }
+
+        private void BindDistricts()
+        {
+            DistrictsInstaller.Install(Container, _districts);
+            Container.BindInterfacesTo<DistrictUnlockNotifier>().AsSingle();
         }
 
         private void BindLevelCoins()

@@ -26,6 +26,8 @@ namespace SBabchuk.Runtime.Gameplay.Levels
             _spawnEnemy = spawnEnemy;
         }
 
+        public event Action<int> WaveStarted;
+
         public event Action<float> CountdownStarted;
 
         public event Action CountdownSkipped;
@@ -98,6 +100,8 @@ namespace SBabchuk.Runtime.Gameplay.Levels
             var expectedNextWave = waveIndex + 1;
             if (CurrentWave < expectedNextWave)
                 CurrentWave = expectedNextWave;
+
+            WaveStarted?.Invoke(waveIndex);
 
             _nextWaveTween = TrackCountdown(DOVirtual.DelayedCall(_level.Waves[waveIndex].Delay, () =>
             {

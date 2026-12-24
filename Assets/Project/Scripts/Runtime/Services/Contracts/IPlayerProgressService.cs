@@ -16,7 +16,7 @@ namespace SBabchuk.Runtime.Services.Contracts
 
         int SelectedDefenceId { get; }
 
-        void AddCoins(int value);
+        void AddCoins(int value, CoinTransaction transaction);
         bool CanBuy(int price);
         bool TryGetNextWeaponUpgradePrice(int id, out int price);
         bool TryGetNextDefenceUpgradePrice(int id, out int price);

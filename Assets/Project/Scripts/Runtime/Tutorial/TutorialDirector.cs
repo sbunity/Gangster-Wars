@@ -14,6 +14,7 @@ namespace SBabchuk.Runtime.Tutorial
         private readonly IReadOnlyList<ITutorialStep> _steps;
         private readonly ITutorialProgressService _progress;
         private readonly ISceneIntro _sceneIntro;
+        private readonly SignalBus _signalBus;
         private readonly SignalSubscriptions _signals;
         private readonly List<ITutorialStep> _ready = new();
         private readonly CancellationTokenSource _sceneLifetime = new();
@@ -26,6 +27,7 @@ namespace SBabchuk.Runtime.Tutorial
             _steps = steps.OrderBy(step => step.Id).ToList();
             _progress = progress;
             _sceneIntro = sceneIntro;
+            _signalBus = signalBus;
             _battleLifetime = CancellationTokenSource.CreateLinkedTokenSource(_sceneLifetime.Token);
             _signals = new SignalSubscriptions(signalBus)
                 .Add<GameFinishedSignal>(OnGameFinished);
@@ -130,20 +132,40 @@ namespace SBabchuk.Runtime.Tutorial
             if (cancellationToken.IsCancellationRequested)
                 return;
 
+            var run = step.RunAsync(cancellationToken);
+            var isStarted = run.Status == UniTaskStatus.Pending;
+            if (isStarted)
+                Start(step);
+
             bool isCompleted;
             try
             {
-                isCompleted = await step.RunAsync(cancellationToken);
+                isCompleted = await run;
             }
             catch (OperationCanceledException)
             {
                 return;
             }
 
-            if (isCompleted)
-                _progress.Complete(step.Id);
-            else
+            if (!isCompleted)
+            {
                 WatchAsync(step).Forget();
+                return;
+            }
+
+            if (!isStarted)
+                Start(step);
+
+            Complete(step);
+        }
+
+        private void Start(ITutorialStep step)
+            => _signalBus.Fire(new TutorialStepStartedSignal(step.Id));
+
+        private void Complete(ITutorialStep step)
+        {
+            _progress.Complete(step.Id);
+            _signalBus.Fire(new TutorialStepCompletedSignal(step.Id));
         }
 
         private CancellationToken TokenFor(ITutorialStep step)

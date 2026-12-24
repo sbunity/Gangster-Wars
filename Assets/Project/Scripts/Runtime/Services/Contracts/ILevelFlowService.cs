@@ -10,5 +10,6 @@ namespace SBabchuk.Runtime.Services.Contracts
         bool IsFinished { get; }
         void Start(Level level);
         void Finish(Panels panel);
+        void Surrender();
     }
 }

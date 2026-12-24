@@ -238,7 +238,7 @@ namespace SBabchuk.Runtime.Gameplay.Enemies
         public void Dead()
         {
             CheckSpawnBonus();
-            _signalBus.Fire(new EnemyDiedSignal(_properties.Id));
+            _signalBus.Fire(new EnemyDiedSignal(this));
             Pop();
         }
 

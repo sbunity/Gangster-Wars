@@ -1,3 +1,4 @@
+using SBabchuk.Runtime.Architecture;
 using SBabchuk.Runtime.Services.Contracts;
 using UnityEngine;
 using UnityEngine.UI;
@@ -14,11 +15,13 @@ namespace SBabchuk.Runtime.UI.WeaponStore.Info
 
         private Button _button;
         private IStoreItemStatsService _statsService;
+        private SignalBus _signalBus;
 
         [Inject]
-        public void Construct(IStoreItemStatsService statsService)
+        public void Construct(IStoreItemStatsService statsService, SignalBus signalBus)
         {
             _statsService = statsService;
+            _signalBus = signalBus;
         }
 
         private void Awake()
@@ -47,6 +50,7 @@ namespace SBabchuk.Runtime.UI.WeaponStore.Info
 
             var target = transform.parent as RectTransform ?? transform as RectTransform;
             _popup.Show(_statsService.GetStats(_itemType, _itemId), target);
+            _signalBus.Fire(new StoreItemInfoOpenedSignal(_itemType, _itemId));
         }
     }
 }

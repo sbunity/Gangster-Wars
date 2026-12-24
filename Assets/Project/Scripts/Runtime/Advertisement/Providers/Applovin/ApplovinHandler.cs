@@ -89,8 +89,6 @@ namespace SBabchuk.Runtime.Advertisement
         {
             _callbacks.CallEventInMainThread(delegate
             {
-                _callbacks.ExecuteRewardVideoCallback(false);
-
                 _logger.Log("[AdsManager]: RewardedVideoOnAdClosedEvent event received");
 
                 _callbacks.OnProviderAdClosed(ProviderName, AdType.RewardedVideo);
@@ -167,6 +165,8 @@ namespace SBabchuk.Runtime.Advertisement
         {
             _callbacks.CallEventInMainThread(delegate
             {
+                _callbacks.ExecuteInterstitialCallback(false);
+
                 _logger.Log("[AdsManager]: Interstitial ad failed to show with error: " + errorInfo);
 
                 _interstitialRetryAttempt++;

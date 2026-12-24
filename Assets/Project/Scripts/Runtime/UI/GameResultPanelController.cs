@@ -42,8 +42,10 @@ namespace SBabchuk.Runtime.UI
         private IMusicService _musicService;
         private IVibrationService _vibrationService;
         private ILevelEndInterstitialService _interstitial;
+        private SignalBus _signalBus;
         private SignalSubscriptions _signals;
         private Tween _showDelayTween;
+        private bool _isChoiceMade;
         private readonly List<(Button Button, UnityAction Listener)> _choices = new();
 
         [Inject]
@@ -54,6 +56,7 @@ namespace SBabchuk.Runtime.UI
             _musicService = musicService;
             _vibrationService = vibrationService;
             _interstitial = interstitial;
+            _signalBus = signalBus;
             _signals = new SignalSubscriptions(signalBus)
                 .Add<GameFinishedSignal>(OnGameFinished);
         }
@@ -93,20 +96,37 @@ namespace SBabchuk.Runtime.UI
 
         protected virtual void OnShow() { }
 
-        protected void AddChoice(Button button, Action action)
+        protected void AddChoice(Button button, LevelResultAction resultAction, Action action)
         {
             if (button == null)
                 return;
 
-            UnityAction listener = () => _interstitial.RunAfterAd(action);
+            UnityAction listener = () => Choose(resultAction, action);
             button.onClick.AddListener(listener);
             _choices.Add((button, listener));
+        }
+
+        protected void EnterLevel(LevelEntryPoint entryPoint)
+        {
+            _signalBus.Fire(new LevelRequestedSignal(entryPoint));
+            TransitionTo(Scene.GameScene);
         }
 
         protected void TransitionTo(Scene scene)
         {
             _sceneTransitionService?.TransitionToAsync(scene).Forget();
             Hide();
+        }
+
+        private void Choose(LevelResultAction resultAction, Action action)
+        {
+            if (!_isChoiceMade)
+            {
+                _isChoiceMade = true;
+                _signalBus.Fire(new LevelResultActionSelectedSignal(resultAction));
+            }
+
+            _interstitial.RunAfterAd(action);
         }
 
         private void OnGameFinished(GameFinishedSignal signal) => ScheduleShow(signal.Panel);

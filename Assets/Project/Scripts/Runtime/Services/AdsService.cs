@@ -14,9 +14,9 @@ namespace SBabchuk.Runtime.Services
     {
         private const int DefaultBannerHeight = 110;
         private const int InitAttemptsAmount = 30;
-        private const double ForcedAdDisabledForever = -1;
         private const float FirstAdsLoadDelay = 1.0f;
         private const float FirstAdsLoadRetryStep = 1.0f;
+        private const float LateRewardDelay = 1.0f;
 
         private readonly IPlayerProgressRepository _repository;
         private readonly ISystemMessageService _systemMessage;
@@ -32,9 +32,14 @@ namespace SBabchuk.Runtime.Services
 
         private AdProviderHandler.AdvertisementCallback _rewardedVideoCallback;
         private AdProviderHandler.AdvertisementCallback _interstitalCallback;
+        private AdPlacement _rewardedVideoPlacement;
+        private AdPlacement _interstitialPlacement;
 
         private bool _isFirstAdLoaded;
         private bool _waitingForRewardVideoCallback;
+        private bool _waitingForLateReward;
+        private bool _waitingForInterstitialCallback;
+        private int _rewardedVideoShowId;
         private bool _isLoadingFirstAds;
 
         private Tween _delayTween;
@@ -70,6 +75,10 @@ namespace SBabchuk.Runtime.Services
         public event Action<string, AdType> AdDisplayed;
         public event Action<string, AdType> AdClosed;
         public event Func<bool> InterstitialConditions;
+        public event Action<AdPlacement> RewardedVideoRequested;
+        public event Action<AdPlacement, RewardedAdResult> RewardedVideoFinished;
+        public event Action<AdPlacement> InterstitialDisplayed;
+        public event Action<AdPlacement, AdRevenue> RevenueReceived;
 
         public void Init(AdsSettings adsSettings)
         {
@@ -104,7 +113,7 @@ namespace SBabchuk.Runtime.Services
                 _lastInterstitialTime = Time.time + _intStartDelay;
             }
 
-            if (_save.ForcedAdDisabledUntil != 0 && _save.ForcedAdDisabledUntil != ForcedAdDisabledForever && IsForcedAdEnabled())
+            if (_save.ForcedAdDisabledUntil != 0 && !_save.IsForcedAdDisabledForever && IsForcedAdEnabled())
                 _save.ForcedAdDisabledUntil = 0;
 
             _activeHandler = Settings.GetContainer(Settings.ActiveProvider)?.CreateHandler(_instantiator);
@@ -256,9 +265,11 @@ namespace SBabchuk.Runtime.Services
             _activeHandler.RequestInterstitial();
         }
 
-        public void ShowInterstitial(AdProviderHandler.AdvertisementCallback callback, bool ignoreConditions = false)
+        public void ShowInterstitial(AdPlacement placement, AdProviderHandler.AdvertisementCallback callback, bool ignoreConditions = false)
         {
             _interstitalCallback = callback;
+            _interstitialPlacement = placement;
+            _waitingForInterstitialCallback = true;
 
             if (!_isInitialized)
             {
@@ -294,8 +305,13 @@ namespace SBabchuk.Runtime.Services
 
         public void ExecuteInterstitialCallback(bool result)
         {
-            if (_interstitalCallback != null)
-                CallEventInMainThread(() => _interstitalCallback.Invoke(result));
+            if (_interstitalCallback == null || !_waitingForInterstitialCallback)
+                return;
+
+            _waitingForInterstitialCallback = false;
+
+            var callback = _interstitalCallback;
+            CallEventInMainThread(() => callback.Invoke(result));
         }
 
         public void SetInterstitialDelayTime(float time)
@@ -364,21 +380,25 @@ namespace SBabchuk.Runtime.Services
             _activeHandler.RequestRewardedVideo();
         }
 
-        public void ShowRewardBasedVideo(AdProviderHandler.AdvertisementCallback callback, bool showErrorMessage = true)
+        public void ShowRewardBasedVideo(AdPlacement placement, AdProviderHandler.AdvertisementCallback callback, bool showErrorMessage = true)
         {
             _rewardedVideoCallback = callback;
+            _rewardedVideoPlacement = placement;
             _waitingForRewardVideoCallback = true;
+            _waitingForLateReward = false;
+            _rewardedVideoShowId++;
+            RewardedVideoRequested?.Invoke(placement);
 
             if (!_isInitialized)
             {
                 _logger.LogWarning("[AdsManager]: Mobile monetization is disabled!");
-                ExecuteRewardVideoCallback(false);
+                FinishRewardedVideo(RewardedAdResult.NotAvailable);
                 return;
             }
 
             if (!Settings.RewardedVideoEnabled || _activeHandler == null || !_activeHandler.IsInitialized || !_activeHandler.IsRewardedVideoLoaded())
             {
-                ExecuteRewardVideoCallback(false);
+                FinishRewardedVideo(RewardedAdResult.NotAvailable);
 
                 if (showErrorMessage)
                     ShowErrorMessage();
@@ -406,15 +426,34 @@ namespace SBabchuk.Runtime.Services
         }
 
         public void ExecuteRewardVideoCallback(bool result)
+            => FinishRewardedVideo(result ? RewardedAdResult.Rewarded : RewardedAdResult.Failed);
+
+        private void FinishRewardedVideo(RewardedAdResult result)
         {
-            if (_rewardedVideoCallback == null || !_waitingForRewardVideoCallback)
+            var isRewarded = result == RewardedAdResult.Rewarded;
+            if (!_waitingForRewardVideoCallback && !(_waitingForLateReward && isRewarded))
                 return;
 
-            CallEventInMainThread(() => _rewardedVideoCallback.Invoke(result));
-
             _waitingForRewardVideoCallback = false;
+            _waitingForLateReward = result == RewardedAdResult.Closed;
 
-            _logger.Log("[AdsManager]: Reward received: " + result);
+            var callback = _rewardedVideoCallback;
+            var placement = _rewardedVideoPlacement;
+            CallEventInMainThread(() =>
+            {
+                RewardedVideoFinished?.Invoke(placement, result);
+                callback?.Invoke(isRewarded);
+            });
+
+            _logger.Log("[AdsManager]: Rewarded video result: " + result);
+        }
+
+        private async UniTaskVoid FinishClosedRewardedVideoAsync(int showId, CancellationToken cancellationToken)
+        {
+            await UniTask.Delay(TimeSpan.FromSeconds(LateRewardDelay), DelayType.Realtime, cancellationToken: cancellationToken);
+
+            if (showId == _rewardedVideoShowId)
+                FinishRewardedVideo(RewardedAdResult.Closed);
         }
 
         public void ShowBanner()
@@ -524,7 +563,7 @@ namespace SBabchuk.Runtime.Services
             if (_save == null)
                 return true;
 
-            if (_save.ForcedAdDisabledUntil == ForcedAdDisabledForever)
+            if (_save.IsForcedAdDisabledForever)
                 return false;
 
             return GetCurrentUnixTimestamp() >= _save.ForcedAdDisabledUntil;
@@ -532,7 +571,7 @@ namespace SBabchuk.Runtime.Services
 
         public void DisableForcedAdForever()
         {
-            DisableForcedAdInternal(ForcedAdDisabledForever);
+            DisableForcedAdInternal(AdSave.DisabledForever);
         }
 
         public void DisableForcedAd(int durationSeconds)
@@ -577,6 +616,9 @@ namespace SBabchuk.Runtime.Services
         {
             AdDisplayed?.Invoke(providerName, advertisingType);
 
+            if (advertisingType == AdType.Interstitial)
+                InterstitialDisplayed?.Invoke(_interstitialPlacement);
+
             if (advertisingType == AdType.Interstitial || advertisingType == AdType.RewardedVideo)
                 ResetInterstitialDelayTime();
         }
@@ -585,9 +627,23 @@ namespace SBabchuk.Runtime.Services
         {
             AdClosed?.Invoke(providerName, advertisingType);
 
+            if (advertisingType == AdType.RewardedVideo && _waitingForRewardVideoCallback)
+                FinishClosedRewardedVideoAsync(_rewardedVideoShowId, _cancellation.Token).Forget();
+
             if (advertisingType == AdType.Interstitial || advertisingType == AdType.RewardedVideo)
                 ResetInterstitialDelayTime();
         }
+
+        public void OnProviderRevenueReceived(AdRevenue revenue)
+            => RevenueReceived?.Invoke(GetPlacement(revenue.AdType), revenue);
+
+        private AdPlacement GetPlacement(AdType advertisingType)
+            => advertisingType switch
+            {
+                AdType.RewardedVideo => _rewardedVideoPlacement,
+                AdType.Interstitial => _interstitialPlacement,
+                _ => AdPlacement.None
+            };
 
         private static double GetCurrentUnixTimestamp()
             => (DateTime.Now - DateTime.UnixEpoch).TotalSeconds;

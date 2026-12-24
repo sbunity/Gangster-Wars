@@ -1,3 +1,4 @@
+using SBabchuk.Runtime.Analytics;
 using SBabchuk.Runtime.Architecture;
 using SBabchuk.Runtime.Audio;
 using SBabchuk.Runtime.Factories;
@@ -22,6 +23,9 @@ namespace SBabchuk.Runtime.Installers
 
         [SerializeField]
         private UISoundsConfig _uiSounds;
+
+        [SerializeField]
+        private AnalyticsSettings _analyticsSettings;
 
         public override void InstallBindings()
         {
@@ -61,6 +65,7 @@ namespace SBabchuk.Runtime.Installers
             BindScreen();
             BindVibration();
             BindMonetization();
+            AnalyticsInstaller.Install(Container, _analyticsSettings);
         }
 
         private void BindMonetization()
@@ -147,6 +152,35 @@ namespace SBabchuk.Runtime.Installers
             Container.DeclareSignal<SceneTransitionStartedSignal>().OptionalSubscriber();
             Container.DeclareSignal<SafeAreaChangedSignal>().OptionalSubscriber();
             Container.DeclareSignal<ScreenResolutionChangedSignal>().OptionalSubscriber();
+            Container.DeclareSignal<LevelRequestedSignal>().OptionalSubscriber();
+            Container.DeclareSignal<LevelStartedSignal>().OptionalSubscriber();
+            Container.DeclareSignal<LevelCompletedSignal>().OptionalSubscriber();
+            Container.DeclareSignal<LevelResultActionSelectedSignal>().OptionalSubscriber();
+            Container.DeclareSignal<LevelCoinsEarnedSignal>().OptionalSubscriber();
+            Container.DeclareSignal<DistrictUnlockedSignal>().OptionalSubscriber();
+            Container.DeclareSignal<LockedLevelSelectedSignal>().OptionalSubscriber();
+            Container.DeclareSignal<LockedDistrictSelectedSignal>().OptionalSubscriber();
+            Container.DeclareSignal<WaveStartedSignal>().OptionalSubscriber();
+            Container.DeclareSignal<NextWaveCalledSignal>().OptionalSubscriber();
+            Container.DeclareSignal<WeaponFiredSignal>().OptionalSubscriber();
+            Container.DeclareSignal<WeaponAmmoDepletedSignal>().OptionalSubscriber();
+            Container.DeclareSignal<TutorialStepStartedSignal>().OptionalSubscriber();
+            Container.DeclareSignal<TutorialStepCompletedSignal>().OptionalSubscriber();
+            Container.DeclareSignal<BootstrapCompletedSignal>().OptionalSubscriber();
+            Container.DeclareSignal<SceneTransitionCompletedSignal>().OptionalSubscriber();
+            Container.DeclareSignal<ConsentAnsweredSignal>().OptionalSubscriber();
+            Container.DeclareSignal<SettingChangedSignal>().OptionalSubscriber();
+            Container.DeclareSignal<StoreTabSelectedSignal>().OptionalSubscriber();
+            Container.DeclareSignal<StoreItemInfoOpenedSignal>().OptionalSubscriber();
+            Container.DeclareSignal<StoreItemPurchasedSignal>().OptionalSubscriber();
+            Container.DeclareSignal<StoreItemUpgradedSignal>().OptionalSubscriber();
+            Container.DeclareSignal<ConsumablePurchasedSignal>().OptionalSubscriber();
+            Container.DeclareSignal<BarricadeSelectedSignal>().OptionalSubscriber();
+            Container.DeclareSignal<GangsterPanelOpenedSignal>().OptionalSubscriber();
+            Container.DeclareSignal<CarSkinsOpenedSignal>().OptionalSubscriber();
+            Container.DeclareSignal<CarSkinUnlockedSignal>().OptionalSubscriber();
+            Container.DeclareSignal<CarSkinSelectedSignal>().OptionalSubscriber();
+            Container.DeclareSignal<RewardedAdOfferShownSignal>().OptionalSubscriber();
         }
     }
 }

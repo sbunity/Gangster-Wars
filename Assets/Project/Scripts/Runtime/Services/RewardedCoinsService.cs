@@ -28,18 +28,15 @@ namespace SBabchuk.Runtime.Services
                 return;
 
             _isWatching = true;
-            _adsService.ShowRewardBasedVideo(OnAdFinished);
+            _adsService.ShowRewardBasedVideo(AdPlacement.StoreCoins, OnAdFinished);
         }
 
         private void OnAdFinished(bool isRewarded)
         {
-            if (!_isWatching)
-                return;
-
             _isWatching = false;
 
             if (isRewarded)
-                _progressService.AddCoins(Amount);
+                _progressService.AddCoins(Amount, CoinTransaction.RewardedAd);
         }
     }
 }

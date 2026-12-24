@@ -83,6 +83,7 @@ namespace SBabchuk.Runtime.Gameplay.Levels
         private void Awake()
         {
             _waveScheduler = new LevelWaveScheduler(SpawnEnemies);
+            _waveScheduler.WaveStarted += OnWaveStarted;
             _waveScheduler.CountdownStarted += OnWaveCountdownStarted;
             _waveScheduler.CountdownSkipped += OnWaveCountdownSkipped;
             _waveScheduler.CountdownHeld += OnWaveCountdownHeld;
@@ -94,11 +95,15 @@ namespace SBabchuk.Runtime.Gameplay.Levels
             if (_waveScheduler == null)
                 return;
 
+            _waveScheduler.WaveStarted -= OnWaveStarted;
             _waveScheduler.CountdownStarted -= OnWaveCountdownStarted;
             _waveScheduler.CountdownSkipped -= OnWaveCountdownSkipped;
             _waveScheduler.CountdownHeld -= OnWaveCountdownHeld;
             _waveScheduler.CountdownReleased -= OnWaveCountdownReleased;
         }
+
+        private void OnWaveStarted(int waveIndex)
+            => _signalBus?.Fire(new WaveStartedSignal(waveIndex));
 
         private void OnWaveCountdownStarted(float duration)
             => _signalBus?.Fire(new WaveCountdownStartedSignal(duration));
@@ -190,7 +195,9 @@ namespace SBabchuk.Runtime.Gameplay.Levels
             if (!_waveScheduler.StartNextWave())
                 return 0;
 
-            return _waveSkipRewardService?.GrantReward(secondsUntilNextWave) ?? 0;
+            var reward = _waveSkipRewardService?.GrantReward(secondsUntilNextWave) ?? 0;
+            _signalBus?.Fire(new NextWaveCalledSignal(reward));
+            return reward;
         }
 
         public IDisposable HoldCountdown()
@@ -230,12 +237,12 @@ namespace SBabchuk.Runtime.Gameplay.Levels
 
         private void DeleteEnemy(EnemyDiedSignal signal)
         {
-            DeleteEnemy(signal.EnemyId);
+            DeleteEnemy(signal.Enemy);
         }
 
-        public void DeleteEnemy(int id)
+        public void DeleteEnemy(EnemyControllerBase enemy)
         {
-            _entityTracker.RemoveEnemy(id);
+            _entityTracker.RemoveEnemy(enemy);
             if (_entityTracker.EnemyCount == 0)
             {
                 CheckGameOver();

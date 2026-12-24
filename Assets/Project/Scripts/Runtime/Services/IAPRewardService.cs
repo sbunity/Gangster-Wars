@@ -46,7 +46,7 @@ namespace SBabchuk.Runtime.Services
                 return;
 
             if (reward.Coins > 0)
-                _progressService.AddCoins(reward.Coins);
+                _progressService.AddCoins(reward.Coins, CoinTransaction.IAP);
 
             GrantEntitlements(reward);
         }

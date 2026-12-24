@@ -2,9 +2,11 @@ using System.Threading;
 using Cysharp.Threading.Tasks;
 using SBabchuk.Runtime.Bootstrap;
 using SBabchuk.Runtime.Services.Contracts;
+using Zenject;
 
 #if MODULE_IDFA && UNITY_IOS && !UNITY_EDITOR
 using System;
+using SBabchuk.Runtime.Architecture;
 using Unity.Advertisement.IosSupport;
 using UnityEngine;
 #endif
@@ -19,12 +21,14 @@ namespace SBabchuk.Runtime.Advertisement
         private readonly ATTSettings _settings;
         private readonly IConsentData _consentData;
         private readonly IServiceLogger _logger;
+        private readonly SignalBus _signalBus;
 
-        public ATTConsentStep(ATTSettings settings, IConsentData consentData, IServiceLogger logger)
+        public ATTConsentStep(ATTSettings settings, IConsentData consentData, IServiceLogger logger, SignalBus signalBus)
         {
             _settings = settings;
             _consentData = consentData;
             _logger = logger;
+            _signalBus = signalBus;
         }
 
         public UniTask ExecuteAsync(CancellationToken cancellationToken)
@@ -66,6 +70,7 @@ namespace SBabchuk.Runtime.Advertisement
 
             await UniTask.Delay(TimeSpan.FromSeconds(RequestDelay), DelayType.Realtime, cancellationToken: cancellationToken);
 
+            var requestTime = Time.realtimeSinceStartup;
             ATTrackingStatusBinding.RequestAuthorizationTracking();
 
             while (true)
@@ -77,12 +82,21 @@ namespace SBabchuk.Runtime.Advertisement
                 if (status != ATTrackingStatusBinding.AuthorizationTrackingStatus.NOT_DETERMINED)
                 {
                     _consentData.ATTStatus = (AuthorizationTrackingStatus)status;
+                    _signalBus.Fire(new ConsentAnsweredSignal(ConsentType.ATT, GetAnswer(status), Time.realtimeSinceStartup - requestTime));
                     return;
                 }
 
                 await UniTask.Delay(TimeSpan.FromSeconds(StatusCheckInterval), DelayType.Realtime, cancellationToken: cancellationToken);
             }
         }
+
+        private static ConsentAnswer GetAnswer(ATTrackingStatusBinding.AuthorizationTrackingStatus status)
+            => status switch
+            {
+                ATTrackingStatusBinding.AuthorizationTrackingStatus.AUTHORIZED => ConsentAnswer.Granted,
+                ATTrackingStatusBinding.AuthorizationTrackingStatus.RESTRICTED => ConsentAnswer.Restricted,
+                _ => ConsentAnswer.Denied
+            };
 #endif
     }
 }

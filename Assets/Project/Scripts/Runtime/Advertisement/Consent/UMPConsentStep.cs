@@ -2,9 +2,11 @@ using System.Threading;
 using Cysharp.Threading.Tasks;
 using SBabchuk.Runtime.Bootstrap;
 using SBabchuk.Runtime.Services.Contracts;
+using Zenject;
 
 #if MODULE_ADMOB
 using GoogleMobileAds.Ump.Api;
+using SBabchuk.Runtime.Architecture;
 using UnityEngine;
 #endif
 
@@ -17,12 +19,14 @@ namespace SBabchuk.Runtime.Advertisement
         private readonly UMPSettings _settings;
         private readonly IConsentData _consentData;
         private readonly IServiceLogger _logger;
+        private readonly SignalBus _signalBus;
 
-        public UMPConsentStep(UMPSettings settings, IConsentData consentData, IServiceLogger logger)
+        public UMPConsentStep(UMPSettings settings, IConsentData consentData, IServiceLogger logger, SignalBus signalBus)
         {
             _settings = settings;
             _consentData = consentData;
             _logger = logger;
+            _signalBus = signalBus;
         }
 
         public UniTask ExecuteAsync(CancellationToken cancellationToken)
@@ -54,6 +58,8 @@ namespace SBabchuk.Runtime.Advertisement
             }
 
             var completion = new UniTaskCompletionSource();
+            var isFormAnswered = false;
+            var formTime = 0f;
             var requestParameters = GetRequestParameters();
 
             ConsentInformation.Update(requestParameters, (FormError updateError) =>
@@ -66,6 +72,9 @@ namespace SBabchuk.Runtime.Advertisement
 
                     return;
                 }
+
+                var isFormRequired = ConsentInformation.ConsentStatus == ConsentStatus.Required;
+                formTime = Time.realtimeSinceStartup;
 
                 ConsentForm.LoadAndShowConsentFormIfRequired((FormError showError) =>
                 {
@@ -85,6 +94,7 @@ namespace SBabchuk.Runtime.Advertisement
                         _consentData.IsConsentGiven = true;
                     }
 
+                    isFormAnswered = isFormRequired;
                     completion.TrySetResult();
                 });
 
@@ -101,6 +111,9 @@ namespace SBabchuk.Runtime.Advertisement
 
             await completion.Task.AttachExternalCancellation(cancellationToken);
             await UniTask.SwitchToMainThread();
+
+            if (isFormAnswered)
+                _signalBus.Fire(new ConsentAnsweredSignal(ConsentType.UMP, _consentData.IsConsentGiven ? ConsentAnswer.Granted : ConsentAnswer.Denied, Time.realtimeSinceStartup - formTime));
         }
 
         private ConsentRequestParameters GetRequestParameters()

@@ -114,8 +114,6 @@ namespace SBabchuk.Runtime.Advertisement
 
         public void CloseRewardedVideoButton()
         {
-            _callbacks.ExecuteRewardVideoCallback(false);
-
             CloseRewardedVideo();
         }
 

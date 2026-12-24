@@ -16,6 +16,10 @@ namespace SBabchuk.Runtime.Services.Contracts
         event Action<string, AdType> AdDisplayed;
         event Action<string, AdType> AdClosed;
         event Func<bool> InterstitialConditions;
+        event Action<AdPlacement> RewardedVideoRequested;
+        event Action<AdPlacement, RewardedAdResult> RewardedVideoFinished;
+        event Action<AdPlacement> InterstitialDisplayed;
+        event Action<AdPlacement, AdRevenue> RevenueReceived;
 
         void Init(AdsSettings adsSettings);
         void TryToLoadFirstAds();
@@ -26,14 +30,14 @@ namespace SBabchuk.Runtime.Services.Contracts
 
         bool IsInterstitialLoaded();
         void RequestInterstitial();
-        void ShowInterstitial(AdProviderHandler.AdvertisementCallback callback, bool ignoreConditions = false);
+        void ShowInterstitial(AdPlacement placement, AdProviderHandler.AdvertisementCallback callback, bool ignoreConditions = false);
         void SetInterstitialDelayTime(float time);
         void ResetInterstitialDelayTime();
         bool CheckExtraInterstitialCondition();
 
         bool IsRewardBasedVideoLoaded();
         void RequestRewardBasedVideo();
-        void ShowRewardBasedVideo(AdProviderHandler.AdvertisementCallback callback, bool showErrorMessage = true);
+        void ShowRewardBasedVideo(AdPlacement placement, AdProviderHandler.AdvertisementCallback callback, bool showErrorMessage = true);
 
         void ShowBanner();
         void DestroyBanner();

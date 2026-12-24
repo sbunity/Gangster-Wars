@@ -32,7 +32,18 @@ namespace SBabchuk.Runtime.Services
             changed |= EnsureCarSkins(progress, defaults);
             changed |= ClampGrenadeCounts(progress);
             changed |= EnsureMonetization(progress);
+            changed |= EnsureAnalytics(progress);
             return changed;
+        }
+
+        private static bool EnsureAnalytics(PlayerProgress progress)
+        {
+            if (progress.Analytics?.Battle != null)
+                return false;
+
+            progress.Analytics ??= new AnalyticsSave();
+            progress.Analytics.Battle ??= new BattleSave();
+            return true;
         }
 
         private static bool EnsureMonetization(PlayerProgress progress)

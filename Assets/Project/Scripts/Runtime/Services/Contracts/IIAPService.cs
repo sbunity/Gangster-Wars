@@ -6,8 +6,11 @@ namespace SBabchuk.Runtime.Services.Contracts
     public interface IIAPService
     {
         bool IsInitialized { get; }
+        bool IsTestStore { get; }
 
         event Action Initialized;
+        event Action<ProductKeyType> PurchaseStarted;
+        event Action RestoreStarted;
         event Action<ProductKeyType> PurchaseCompleted;
         event Action<ProductKeyType> PurchaseRestored;
         event Action<ProductKeyType, PurchaseFailureReason> PurchaseFailed;

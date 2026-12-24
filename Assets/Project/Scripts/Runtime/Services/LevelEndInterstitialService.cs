@@ -77,7 +77,7 @@ namespace SBabchuk.Runtime.Services
         private void Show()
         {
             _state = State.Showing;
-            _adsService.ShowInterstitial(OnAdFinished);
+            _adsService.ShowInterstitial(AdPlacement.LevelEnd, OnAdFinished);
         }
 
         private void OnAdFinished(bool isShown)

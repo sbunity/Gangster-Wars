@@ -33,6 +33,7 @@ namespace SBabchuk.Runtime.Services
 
         public async UniTask TransitionToAsync(string sceneName)
         {
+            var startTime = Time.realtimeSinceStartup;
             _signalBus.Fire(new SceneTransitionStartedSignal(sceneName));
             var sceneReveal = _sceneReveal = new UniTaskCompletionSource();
 
@@ -53,6 +54,7 @@ namespace SBabchuk.Runtime.Services
             }
 
             await _loadingScreen.HideAsync();
+            _signalBus.Fire(new SceneTransitionCompletedSignal(sceneName, Time.realtimeSinceStartup - startTime));
         }
 
         public UniTask WaitForSceneRevealAsync(CancellationToken cancellationToken)

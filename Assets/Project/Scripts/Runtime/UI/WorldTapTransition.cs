@@ -13,6 +13,10 @@ namespace SBabchuk.Runtime.UI
 
         protected abstract UniTask TransitionAsync();
 
+        protected virtual void OnBlocked()
+        {
+        }
+
         private void Awake()
             => _tap = new WorldTapDetector(gameObject, OnTapped);
 
@@ -24,8 +28,14 @@ namespace SBabchuk.Runtime.UI
 
         private void OnTapped()
         {
-            if (_isTransitioning || !CanTransition)
+            if (_isTransitioning)
                 return;
+
+            if (!CanTransition)
+            {
+                OnBlocked();
+                return;
+            }
 
             _isTransitioning = true;
             TransitionAsync().Forget();
