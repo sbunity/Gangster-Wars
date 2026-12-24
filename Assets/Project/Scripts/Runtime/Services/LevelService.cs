@@ -31,7 +31,7 @@ namespace SBabchuk.Runtime.Services
             => Finish(panel, false);
 
         public void Surrender()
-            => Finish(Panels.Lose, true);
+            => Finish(Panels.None, true);
 
         private void Finish(Panels panel, bool isSurrender)
         {
